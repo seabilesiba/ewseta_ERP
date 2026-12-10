@@ -1,0 +1,368 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_marketing_template_list" model="ir.ui.view">
+        <field name="name">marketing.design.template.list</field>
+        <field name="model">marketing.design.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="category_id"/>
+                <field name="design_type"/>
+                <field name="canvas_width"/>
+                <field name="canvas_height"/>
+                <field name="published"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_marketing_template_form" model="ir.ui.view">
+        <field name="name">marketing.design.template.form</field>
+        <field name="model">marketing.design.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_create_design" type="object" string="Use template" class="btn-primary"/>
+                </header>
+                <sheet>
+                    <field name="thumbnail" widget="image" class="oe_avatar"/>
+                    <div class="oe_title">
+                        <h1><field name="name"/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="category_id"/>
+                            <field name="design_type"/>
+                            <field name="size_id"/>
+                            <field name="published"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="canvas_width"/>
+                            <field name="canvas_height"/>
+                            <field name="dimension_width"/>
+                            <field name="dimension_height"/>
+                            <field name="unit"/>
+                            <field name="orientation"/>
+                            <field name="dpi"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                    </group>
+                    <field name="description"/>
+                    <notebook>
+                        <page string="Form fields" name="fields">
+                            <field name="field_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="technical_name"/>
+                                    <field name="field_type"/>
+                                    <field name="object_key"/>
+                                    <field name="required"/>
+                                    <field name="char_limit"/>
+                                    <field name="editable"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_marketing_template_kanban" model="ir.ui.view">
+        <field name="name">marketing.design.template.kanban</field>
+        <field name="model">marketing.design.template</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="thumbnail"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_mds_kanban_thumb">
+                            <img t-if="record.thumbnail.raw_value" t-att-src="'/web/image/marketing.design.template/' + record.id.raw_value + '/thumbnail'" alt="Template preview"/>
+                        </div>
+                        <div class="p-2">
+                            <strong><field name="name"/></strong>
+                            <div><field name="category_id"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_marketing_template_search" model="ir.ui.view">
+        <field name="name">marketing.design.template.search</field>
+        <field name="model">marketing.design.template</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="category_id"/>
+                <filter name="published" string="Published" domain="[('published', '=', True)]"/>
+                <group>
+                    <filter name="group_category" string="Category" context="{'group_by': 'category_id'}"/>
+                </group>
+            </search>
+        </field>
+    </record>
+    <record id="action_template" model="ir.actions.act_window">
+        <field name="name">Templates</field>
+        <field name="res_model">marketing.design.template</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <record id="view_marketing_media_list" model="ir.ui.view">
+        <field name="name">marketing.design.media.list</field>
+        <field name="model">marketing.design.media</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="file_format"/>
+                <field name="file_size"/>
+                <field name="width"/>
+                <field name="height"/>
+                <field name="category_id"/>
+                <field name="tags"/>
+                <field name="user_id"/>
+                <field name="create_date"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_marketing_media_form" model="ir.ui.view">
+        <field name="name">marketing.design.media.form</field>
+        <field name="model">marketing.design.media</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <field name="image" widget="image" class="oe_avatar"/>
+                    <div class="oe_title"><h1><field name="name"/></h1></div>
+                    <group>
+                        <group>
+                            <field name="category_id"/>
+                            <field name="tags"/>
+                            <field name="is_background"/>
+                            <field name="is_approved_background" groups="marketing_design_studio.group_marketing_manager"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                        </group>
+                        <group>
+                            <field name="file_format"/>
+                            <field name="mimetype"/>
+                            <field name="file_size"/>
+                            <field name="width"/>
+                            <field name="height"/>
+                            <field name="user_id"/>
+                        </group>
+                    </group>
+                    <field name="description"/>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="view_marketing_media_kanban" model="ir.ui.view">
+        <field name="name">marketing.design.media.kanban</field>
+        <field name="model">marketing.design.media</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <templates>
+                    <t t-name="card">
+                        <div class="o_mds_kanban_thumb">
+                            <img t-att-src="'/marketing_design_studio/media/' + record.id.raw_value" alt="Media preview"/>
+                        </div>
+                        <div class="p-2">
+                            <strong><field name="name"/></strong>
+                            <div class="text-muted"><field name="file_format"/> · <field name="width"/>×<field name="height"/></div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="view_marketing_media_search" model="ir.ui.view">
+        <field name="name">marketing.design.media.search</field>
+        <field name="model">marketing.design.media</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="tags"/>
+                <field name="file_format"/>
+                <filter name="backgrounds" string="Backgrounds" domain="[('is_background', '=', True)]"/>
+                <filter name="approved" string="Approved backgrounds" domain="[('is_approved_background', '=', True)]"/>
+                <filter name="archived" string="Archived" domain="[('active', '=', False)]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_media" model="ir.actions.act_window">
+        <field name="name">Media Library</field>
+        <field name="res_model">marketing.design.media</field>
+        <field name="view_mode">kanban,list,form</field>
+    </record>
+
+    <record id="view_marketing_brand_list" model="ir.ui.view">
+        <field name="name">marketing.design.brand.list</field>
+        <field name="model">marketing.design.brand</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+                <field name="slogan"/>
+                <field name="email"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_marketing_brand_form" model="ir.ui.view">
+        <field name="name">marketing.design.brand.form</field>
+        <field name="model">marketing.design.brand</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="slogan"/>
+                            <field name="website"/>
+                            <field name="phone"/>
+                            <field name="email"/>
+                            <field name="primary_font"/>
+                            <field name="secondary_font"/>
+                        </group>
+                        <group>
+                            <field name="logo" widget="image"/>
+                            <field name="logo_secondary" widget="image"/>
+                            <field name="logo_alternative" widget="image"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="social_facebook"/>
+                        <field name="social_instagram"/>
+                        <field name="social_linkedin"/>
+                        <field name="social_x"/>
+                        <field name="social_whatsapp"/>
+                        <field name="watermark_text"/>
+                    </group>
+                    <field name="footer_text"/>
+                    <field name="color_ids">
+                        <list editable="bottom">
+                            <field name="sequence" widget="handle"/>
+                            <field name="name"/>
+                            <field name="role"/>
+                            <field name="hex_color" widget="color"/>
+                        </list>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_brand" model="ir.actions.act_window">
+        <field name="name">Brand Kit</field>
+        <field name="res_model">marketing.design.brand</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_marketing_category_list" model="ir.ui.view">
+        <field name="name">marketing.design.category.list</field>
+        <field name="model">marketing.design.category</field>
+        <field name="arch" type="xml">
+            <list editable="bottom">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="design_count"/>
+                <field name="company_id" groups="base.group_multi_company" optional="hide"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_category" model="ir.actions.act_window">
+        <field name="name">Design Categories</field>
+        <field name="res_model">marketing.design.category</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_marketing_category_form" model="ir.ui.view">
+        <field name="name">marketing.design.category.form</field>
+        <field name="model">marketing.design.category</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="sequence"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                        <field name="description"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_marketing_size_list" model="ir.ui.view">
+        <field name="name">marketing.design.size.list</field>
+        <field name="model">marketing.design.size</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="design_type"/>
+                <field name="width"/>
+                <field name="height"/>
+                <field name="unit"/>
+                <field name="dpi"/>
+                <field name="is_custom"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_marketing_size_form" model="ir.ui.view">
+        <field name="name">marketing.design.size.form</field>
+        <field name="model">marketing.design.size</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="design_type"/>
+                        <field name="width"/>
+                        <field name="height"/>
+                        <field name="unit"/>
+                        <field name="dpi"/>
+                        <field name="is_custom"/>
+                        <field name="sequence"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_size" model="ir.actions.act_window">
+        <field name="name">Canvas Sizes</field>
+        <field name="res_model">marketing.design.size</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="view_marketing_config_form" model="ir.ui.view">
+        <field name="name">marketing.design.config.form</field>
+        <field name="model">marketing.design.config</field>
+        <field name="arch" type="xml">
+            <form>
+                <sheet>
+                    <group>
+                        <field name="approval_mode"/>
+                        <field name="block_download"/>
+                        <field name="max_upload_mb"/>
+                        <field name="default_export_dpi"/>
+                        <field name="version_limit"/>
+                    </group>
+                </sheet>
+                <footer>
+                    <button name="action_save" type="object" string="Save" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_config" model="ir.actions.act_window">
+        <field name="name">Settings</field>
+        <field name="res_model">marketing.design.config</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+</odoo>

@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="category_corporate_announcements" model="marketing.design.category">
+        <field name="name">Corporate announcements</field>
+        <field name="code">corporate_announcements</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="category_events_conferences" model="marketing.design.category">
+        <field name="name">Events and conferences</field>
+        <field name="code">events_conferences</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="category_recruitment_vacancies" model="marketing.design.category">
+        <field name="name">Recruitment and vacancies</field>
+        <field name="code">recruitment_vacancies</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="category_public_holidays" model="marketing.design.category">
+        <field name="name">Public holidays</field>
+        <field name="code">public_holidays</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="category_employee_birthdays" model="marketing.design.category">
+        <field name="name">Employee birthdays</field>
+        <field name="code">employee_birthdays</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="category_employee_achievements" model="marketing.design.category">
+        <field name="name">Employee achievements</field>
+        <field name="code">employee_achievements</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="category_product_promotions" model="marketing.design.category">
+        <field name="name">Product promotions</field>
+        <field name="code">product_promotions</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="category_service_advertisements" model="marketing.design.category">
+        <field name="name">Service advertisements</field>
+        <field name="code">service_advertisements</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="category_business_marketing" model="marketing.design.category">
+        <field name="name">Business marketing</field>
+        <field name="code">business_marketing</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="category_awareness_campaigns" model="marketing.design.category">
+        <field name="name">Awareness campaigns</field>
+        <field name="code">awareness_campaigns</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="category_training_workshops" model="marketing.design.category">
+        <field name="name">Training and workshops</field>
+        <field name="code">training_workshops</field>
+        <field name="sequence">110</field>
+    </record>
+    <record id="category_invitations" model="marketing.design.category">
+        <field name="name">Invitations</field>
+        <field name="code">invitations</field>
+        <field name="sequence">120</field>
+    </record>
+    <record id="category_website_banners" model="marketing.design.category">
+        <field name="name">Website banners</field>
+        <field name="code">website_banners</field>
+        <field name="sequence">130</field>
+    </record>
+    <record id="category_social_media_posts" model="marketing.design.category">
+        <field name="name">Social media posts</field>
+        <field name="code">social_media_posts</field>
+        <field name="sequence">140</field>
+    </record>
+</odoo>

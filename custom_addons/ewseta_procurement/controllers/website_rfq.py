@@ -225,6 +225,18 @@ class WebsiteRFQ(http.Controller):
         return request.render('ewseta_procurement.rfq_policy_public_page', {})
 
     @http.route(
+        ['/ceo-office'],
+        type='http',
+        auth='public',
+        website=True,
+        methods=['GET'],
+        sitemap=True,
+    )
+    def ceo_office_landing(self, **kw):
+        request.session['ew_ceo_site'] = True
+        return request.render('ewseta_procurement.ceo_office_landing_page', {})
+
+    @http.route(
         ['/application/rfq-policy/document/<int:doc_id>'],
         type='http',
         auth='public',

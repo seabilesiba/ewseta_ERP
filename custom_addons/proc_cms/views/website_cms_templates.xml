@@ -10,7 +10,7 @@
 
     <template id="proc_cms_header_logo" inherit_id="website.option_header_brand_logo" name="Proc CMS Navbar Logo" priority="50">
         <xpath expr="//a[@data-name='Navbar Logo']" position="replace">
-            <a data-name="Navbar Logo" href="/" t-attf-class="navbar-brand logo #{_link_class}">
+            <a data-name="Navbar Logo" t-att-href="'/ceo-office' if ew_ceo_office_layout else '/'" t-attf-class="navbar-brand logo #{_link_class}">
                 <t t-set="cms_logo" t-value="website.proc_cms_logo_url()"/>
                 <img t-if="cms_logo"
                      t-att-src="cms_logo"
@@ -45,7 +45,7 @@
 
     <template id="proc_cms_header_phone" inherit_id="website.header_text_element" name="Proc CMS Header Phone" priority="55">
         <xpath expr="//li" position="replace">
-            <li t-if="website.proc_cms_header_phone_enabled()" t-attf-class="#{_item_class}">
+            <li t-if="website.proc_cms_header_phone_enabled() and not ew_ceo_office_layout" t-attf-class="#{_item_class}">
                 <div t-attf-class="s_text_block #{_div_class}" data-name="Text">
                     <a t-att-href="'tel:%s' % website.proc_cms_header_phone_href()"
                        class="nav-link o_nav-link_secondary p-2">
@@ -59,7 +59,12 @@
 
     <template id="proc_cms_header_cta" inherit_id="website.header_call_to_action" name="Proc CMS Header CTA" priority="50">
         <xpath expr="//a[hasclass('btn_cta')]" position="replace">
-            <a t-if="website.proc_cms_header_cta_visible()"
+            <a t-if="ew_ceo_office_layout"
+               href="/contactus?site=ceo"
+               class="oe_unremovable btn btn-primary btn_cta ewseta-nav-cta ew-ceo-contact-btn">
+                Contact us
+            </a>
+            <a t-elif="website.proc_cms_header_cta_visible()"
                t-att-href="website.proc_cms_header_cta_url()"
                t-att-target="'_blank' if website.proc_cms_header_cta_new_window() else None"
                class="oe_unremovable btn btn-primary btn_cta ewseta-nav-cta">

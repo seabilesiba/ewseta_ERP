@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_comm_company" model="ir.rule">
+        <field name="name">Communications: multi-company</field>
+        <field name="model_id" ref="model_marketing_communication"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_comm_user_write" model="ir.rule">
+        <field name="name">Communications: users write their drafts</field>
+        <field name="model_id" ref="model_marketing_communication"/>
+        <field name="groups" eval="[(4, ref('marketing_design_studio.group_marketing_user'))]"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('state', '=', 'draft')]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_comm_manager" model="ir.rule">
+        <field name="name">Communications: managers</field>
+        <field name="model_id" ref="model_marketing_communication"/>
+        <field name="groups" eval="[(4, ref('marketing_design_studio.group_marketing_manager'))]"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="True"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="True"/>
+    </record>
+    <record id="rule_template_company" model="ir.rule">
+        <field name="name">Email templates: multi-company</field>
+        <field name="model_id" ref="model_marketing_campaign_template"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_template_manager" model="ir.rule">
+        <field name="name">Email templates: managers</field>
+        <field name="model_id" ref="model_marketing_campaign_template"/>
+        <field name="groups" eval="[(4, ref('marketing_design_studio.group_marketing_manager'))]"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+    </record>
+    <record id="rule_template_user_published" model="ir.rule">
+        <field name="name">Email templates: users see published</field>
+        <field name="model_id" ref="model_marketing_campaign_template"/>
+        <field name="groups" eval="[(4, ref('marketing_design_studio.group_marketing_user'))]"/>
+        <field name="domain_force">[('published', '=', True)]</field>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_section_company" model="ir.rule">
+        <field name="name">Sections: multi-company</field>
+        <field name="model_id" ref="model_marketing_communication_section"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_asset_company" model="ir.rule">
+        <field name="name">Public assets: multi-company</field>
+        <field name="model_id" ref="model_marketing_communication_public_asset"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_version_company" model="ir.rule">
+        <field name="name">Communication versions: multi-company</field>
+        <field name="model_id" ref="model_marketing_communication_version"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+</odoo>

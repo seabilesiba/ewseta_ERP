@@ -8,4 +8,5 @@ from . import proc_cms_page
 from . import proc_cms_policy_document
 from . import proc_cms_footer_link
 from . import proc_cms_seed
+from . import proc_cms_ceo_landing
 from . import website

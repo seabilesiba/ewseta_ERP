@@ -1,6 +1,6 @@
 {
     "name": "EWSETA Procurement",
-    "version": "19.0.1.0.203",
+    "version": "19.0.1.0.228",
     "author": "EWSETA",
     "license": "LGPL-3",
     "post_init_hook": "post_init_hook",
@@ -42,6 +42,9 @@
         "views/website_footer_templates.xml",
         "views/website_theme_templates.xml",
         "views/website_landing_templates.xml",
+        "views/website_ceo_landing_templates.xml",
+        "views/website_ceo_header_templates.xml",
+        "views/website_ceo_branding_templates.xml",
         "views/website_contact_templates.xml",
         "views/website_login_templates.xml",
         "views/website_rfq_templates.xml",
@@ -59,6 +62,7 @@
         "data/menu_sp_cache_clear.xml",
         "data/proc_cms_menu_cleanup.xml",
         "data/proc_cms_menu_restore.xml",
+        "data/ceo_cms_menus.xml",
     ],
 
     "installable": True,
@@ -66,6 +70,7 @@
     "assets": {
         "web.assets_backend": [
             "ewseta_procurement/static/src/js/menu_cache_per_user.js",
+            "ewseta_procurement/static/src/js/rfq_ceo_website_preview.js",
             "ewseta_procurement/static/src/css/rfq_backend.css",
         ],
         "web.assets_frontend_minimal": [
@@ -83,6 +88,7 @@
             "ewseta_procurement/static/src/css/rfq_website_header.css",
             "ewseta_procurement/static/src/css/rfq_portal.css",
             "ewseta_procurement/static/src/css/rfq_landing.css",
+            "ewseta_procurement/static/src/css/rfq_ceo_landing.css",
             "ewseta_procurement/static/src/css/rfq_contact.css",
             "ewseta_procurement/static/src/css/rfq_footer.css",
             "ewseta_procurement/static/src/css/rfq_hover_animations.css",

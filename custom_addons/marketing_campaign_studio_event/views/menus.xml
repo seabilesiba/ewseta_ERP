@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_events" name="Events and RSVP" parent="marketing_design_studio.menu_root" sequence="40"
+        groups="marketing_design_studio.group_marketing_user"/>
+    <menuitem id="menu_events_all" name="Events" parent="menu_events" sequence="10"
+        action="event.action_event_view"/>
+    <menuitem id="menu_events_registrations" name="Registrations" parent="menu_events" sequence="20"
+        action="event.action_registration"/>
+    <record id="action_attendance" model="ir.actions.act_window">
+        <field name="name">Attendance</field>
+        <field name="res_model">event.registration</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'done')]</field>
+    </record>
+    <menuitem id="menu_events_attendance" name="Attendance" parent="menu_events" sequence="30"
+        action="action_attendance"/>
+    <menuitem id="menu_reporting_rsvp" name="RSVP Statistics" parent="marketing_campaign_studio.menu_reporting" sequence="30"
+        action="event.action_registration"/>
+</odoo>

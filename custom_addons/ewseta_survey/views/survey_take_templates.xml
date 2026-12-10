@@ -1,0 +1,264 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="ewseta_survey_layout" inherit_id="survey.layout">
+        <xpath expr="//div[@id='wrapwrap']" position="before">
+            <t t-set="ew_survey_custom_bg"
+               t-value="survey and survey.background_image_url or False"/>
+        </xpath>
+        <xpath expr="//div[@id='wrapwrap']" position="attributes">
+            <attribute name="t-att-class">
+                'o_survey_background ew-survey-theme' + (' ew-survey-has-custom-bg' if ew_survey_custom_bg else '')
+            </attribute>
+            <attribute name="t-att-data-ew-survey-bg">ew_survey_custom_bg or ''</attribute>
+            <attribute name="t-att-style">
+                ew_survey_custom_bg and (
+                    '--ew-survey-bg-image: url(%s); background-image: url(%s); background-size: cover; background-position: center center; background-repeat: no-repeat; background-attachment: fixed;'
+                    % (ew_survey_custom_bg, ew_survey_custom_bg)
+                ) or ''
+            </attribute>
+        </xpath>
+        <xpath expr="//head/link[@rel='shortcut icon']" position="replace">
+            <link rel="icon" type="image/x-icon" href="/ewseta_survey/static/src/img/favicon.ico"/>
+            <link rel="shortcut icon" type="image/x-icon" href="/ewseta_survey/static/src/img/favicon.ico"/>
+        </xpath>
+        <xpath expr="//head" position="inside">
+            <t t-if="ew_survey_custom_bg">
+                <style id="ew-survey-custom-background">
+                    #wrapwrap.o_survey_background.ew-survey-theme.ew-survey-has-custom-bg {
+                        --ew-survey-bg-image: url("<t t-esc="ew_survey_custom_bg"/>");
+                        background-image: var(--ew-survey-bg-image) !important;
+                        background-size: cover !important;
+                        background-position: center center !important;
+                        background-repeat: no-repeat !important;
+                        background-attachment: fixed !important;
+                    }
+                    @media (max-width: 768px) {
+                        #wrapwrap.ew-survey-has-custom-bg {
+                            background-attachment: scroll !important;
+                        }
+                    }
+                </style>
+            </t>
+            <style id="ew-survey-critical-theme">
+                #wrapwrap.o_survey_background.ew-survey-theme:not(.ew-survey-has-custom-bg) {
+                    background-color: #eef5f0 !important;
+                    background-image: linear-gradient(180deg, #f7fbf8 0%, #eef5f0 48%, #e7f0ea 100%) !important;
+                    color: #1f2a24 !important;
+                    box-shadow: none !important;
+                }
+                html.ew-survey-dark #wrapwrap.o_survey_background.ew-survey-theme:not(.ew-survey-has-custom-bg) {
+                    background-color: #12181f !important;
+                    background-image: linear-gradient(180deg, #151c24 0%, #12181f 50%, #0f1419 100%) !important;
+                    color: #e8eef4 !important;
+                }
+                html.ew-survey-dark #wrapwrap.ew-survey-theme {
+                    --ew-survey-input-bg: #1e2732;
+                    --ew-survey-input-border: #354352;
+                    --ew-survey-input-color: #e8eef4;
+                }
+                html.ew-survey-dark #wrapwrap.ew-survey-theme input.o_survey_question_text_box,
+                html.ew-survey-dark #wrapwrap.ew-survey-theme input.o_survey_question_date {
+                    background-color: #1e2732 !important;
+                    color: #e8eef4 !important;
+                    border-color: #354352 !important;
+                }
+                #wrapwrap.ew-survey-theme &gt; main,
+                #wrapwrap.o_survey_background.ew-survey-theme &gt; main {
+                    background: transparent !important;
+                    background-color: transparent !important;
+                    color: inherit !important;
+                }
+            </style>
+            <script id="ew-survey-theme-boot" type="text/javascript">
+                (function () {
+                    var STORAGE = 'ew-survey-theme';
+                    var DARK = 'ew-survey-dark';
+                    var wrap = document.getElementById('wrapwrap');
+                    if (wrap) {
+                        wrap.classList.add('o_survey_background', 'ew-survey-theme');
+                    }
+                    try {
+                        var dark = localStorage.getItem(STORAGE) === 'dark';
+                        document.documentElement.classList.toggle(DARK, dark);
+                        document.documentElement.dataset.ewSurveyTheme = dark ? 'dark' : 'light';
+                        document.documentElement.style.colorScheme = dark ? 'dark' : 'light';
+                    } catch (e) {}
+                    document.documentElement.classList.remove('ew-proc-dark');
+                })();
+            </script>
+        </xpath>
+        <xpath expr="//body" position="inside">
+            <script type="text/javascript">
+                (function () {
+                    var STORAGE = 'ew-survey-theme';
+                    var DARK = 'ew-survey-dark';
+
+                    function applySurveyTheme(theme) {
+                        var isDark = theme === 'dark';
+                        document.documentElement.classList.toggle(DARK, isDark);
+                        document.documentElement.dataset.ewSurveyTheme = isDark ? 'dark' : 'light';
+                        document.documentElement.style.colorScheme = isDark ? 'dark' : 'light';
+                        document.documentElement.classList.remove('ew-proc-dark');
+                        document.querySelectorAll('.ew-survey-theme-toggle').forEach(function (btn) {
+                            var icon = btn.querySelector('i');
+                            if (icon) {
+                                icon.className = isDark ? 'fa fa-sun-o' : 'fa fa-moon-o';
+                            }
+                            var label = isDark ? 'Switch to light mode' : 'Switch to dark mode';
+                            btn.setAttribute('aria-label', label);
+                            btn.title = label;
+                        });
+                    }
+
+                    function bindSurveyThemeToggles() {
+                        document.querySelectorAll('.ew-survey-theme-toggle').forEach(function (btn) {
+                            if (btn.dataset.ewSurveyThemeBound) {
+                                return;
+                            }
+                            btn.dataset.ewSurveyThemeBound = '1';
+                            btn.addEventListener('click', function (ev) {
+                                ev.preventDefault();
+                                var next = document.documentElement.classList.contains(DARK) ? 'light' : 'dark';
+                                applySurveyTheme(next);
+                                try {
+                                    localStorage.setItem(STORAGE, next);
+                                } catch (e) {}
+                            });
+                        });
+                    }
+
+                    function initSurveyThemeUi() {
+                        var stored = 'light';
+                        try {
+                            stored = localStorage.getItem(STORAGE) === 'dark' ? 'dark' : 'light';
+                        } catch (e) {}
+                        applySurveyTheme(stored);
+                        bindSurveyThemeToggles();
+                    }
+
+                    function enableSurveySubmit() {
+                        document.querySelectorAll('.o_survey_form button[type="submit"]').forEach(function (btn) {
+                            btn.classList.remove('disabled');
+                            btn.disabled = false;
+                        });
+                    }
+
+                    function boot() {
+                        initSurveyThemeUi();
+                        enableSurveySubmit();
+                    }
+
+                    boot();
+                    document.addEventListener('DOMContentLoaded', boot);
+                    window.addEventListener('load', function () {
+                        boot();
+                        window.setTimeout(boot, 100);
+                    });
+                })();
+            </script>
+        </xpath>
+        <xpath expr="//div[@id='wrap']" position="before">
+            <header class="ew-survey-chrome d-print-none">
+                <div class="container-fluid">
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div class="ew-survey-chrome__inner">
+                                <a href="/" class="ew-survey-chrome__brand">
+                                    <img src="/ewseta_survey/static/src/img/ewseta_logo.png"
+                                         alt="EWSETA"
+                                         class="ew-survey-chrome__logo"/>
+                                </a>
+                                <div class="ew-survey-chrome__tools">
+                                    <span class="ew-survey-chrome__tag">Confidential assessment</span>
+                                    <button type="button"
+                                            class="ew-survey-theme-toggle o_not_editable"
+                                            aria-label="Switch to dark mode"
+                                            title="Switch to dark mode">
+                                        <i class="fa fa-moon-o" aria-hidden="true"/>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="ew-survey-chrome__stripe" aria-hidden="true"/>
+            </header>
+        </xpath>
+        <xpath expr="//div[hasclass('o_survey_progress_wrapper')]/.." position="attributes">
+            <attribute name="class" add="ew-survey-footer" separator=" "/>
+        </xpath>
+    </template>
+
+    <template id="ewseta_survey_fill_form" inherit_id="survey.survey_fill_form">
+        <xpath expr="//form[hasclass('o_survey-fill-form')]" position="attributes">
+            <attribute name="t-att-data-refresh-background">'false'</attribute>
+        </xpath>
+    </template>
+
+    <template id="ewseta_survey_page_fill" inherit_id="survey.survey_page_fill">
+        <xpath expr="//div[hasclass('o_survey_wrap')]" position="replace">
+            <div class="wrap o_survey_wrap ew-survey-wrap">
+                <div class="container-fluid">
+                    <div class="row justify-content-center">
+                        <div class="col-12 col-md-10 o_survey_form ew-survey-sheet d-flex flex-column mb-5">
+                            <t t-call="survey.survey_fill_header"/>
+                            <t t-call="survey.survey_fill_form"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="ewseta_survey_fill_start" inherit_id="survey.survey_fill_form_start">
+        <xpath expr="//div[hasclass('o_survey_start')]" position="attributes">
+            <attribute name="class" add="ew-survey-start" separator=" "/>
+        </xpath>
+        <xpath expr="//h1[hasclass('o_survey_main_title')]" position="before">
+            <p class="ew-survey-kicker">Energy &amp; Water SETA</p>
+        </xpath>
+        <xpath expr="//button[@type='submit'][@value='start']" position="attributes">
+            <attribute name="class" add="ew-survey-cta" separator=" "/>
+            <attribute name="class" remove="disabled" separator=" "/>
+        </xpath>
+    </template>
+
+    <template id="ewseta_survey_fill_done" inherit_id="survey.survey_fill_form_done">
+        <xpath expr="//div[hasclass('o_survey_finished')]" position="attributes">
+            <attribute name="class" add="ew-survey-done" separator=" "/>
+        </xpath>
+    </template>
+
+    <template id="ewseta_survey_followup" name="Optional follow-up comment toggle">
+        <t t-set="followup_text" t-value="comment_line.value_char_box if comment_line else ''"/>
+        <div t-if="question.comments_allowed and not question.comment_count_as_answer and (not survey_form_readonly or followup_text)"
+             t-attf-class="ew-survey-followup #{'ew-survey-followup--review' if survey_form_readonly else ''}">
+            <label t-if="not survey_form_readonly" class="ew-survey-followup__toggle">
+                <input type="checkbox"
+                       class="ew-survey-followup__check"
+                       t-att-checked="followup_text and 'checked' or None"/>
+                <span>Add follow-up <span class="ew-survey-followup__hint">(optional)</span></span>
+            </label>
+            <p t-if="survey_form_readonly" class="ew-survey-followup__label">Follow-up note</p>
+            <div class="mb-2 o_survey_comment_container mt-2">
+                <textarea type="text"
+                          class="col form-control o_survey_comment o_survey_question_text_box bg-transparent rounded-0 p-0"
+                          t-att-placeholder="question.comments_message or default_comments_message if not survey_form_readonly else ''"
+                          t-att-disabled="'disabled' if survey_form_readonly else None"
+                          t-att-readonly="'readonly' if survey_form_readonly else None"><t t-esc="followup_text"/></textarea>
+            </div>
+        </div>
+    </template>
+
+    <template id="ewseta_survey_simple_choice_followup" inherit_id="survey.question_simple_choice">
+        <xpath expr="//div[hasclass('o_survey_comment_container') and hasclass('mb-2')]" position="replace">
+            <t t-call="ewseta_survey.ewseta_survey_followup"/>
+        </xpath>
+    </template>
+
+    <template id="ewseta_survey_multiple_choice_followup" inherit_id="survey.question_multiple_choice">
+        <xpath expr="//div[hasclass('o_survey_comment_container') and hasclass('mb-2')]" position="replace">
+            <t t-call="ewseta_survey.ewseta_survey_followup"/>
+        </xpath>
+    </template>
+</odoo>

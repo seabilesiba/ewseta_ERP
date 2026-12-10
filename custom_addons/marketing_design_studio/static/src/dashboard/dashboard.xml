@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="marketing_design_studio.Dashboard">
+        <div class="o_mds_dashboard" t-att-class="props.className">
+            <header class="o_mds_hero">
+                <div>
+                    <p class="o_mds_kicker">Marketing Design Studio</p>
+                    <h1>Make the next poster</h1>
+                    <p class="o_mds_hero_copy">Start from a size, open a recent design, or pick a template.</p>
+                </div>
+                <div class="o_mds_hero_actions">
+                    <button class="btn btn-primary" t-on-click="openQuick">Quick Design</button>
+                    <label class="o_mds_search">
+                        <span class="fa fa-search" title="Search"/>
+                        <input type="search" placeholder="Search designs and templates" t-att-value="state.search" t-on-input="onSearch"/>
+                    </label>
+                </div>
+            </header>
+            <div t-if="state.loading" class="o_mds_loading">Loading the studio…</div>
+            <t t-else="">
+                <section class="o_mds_stats">
+                    <button class="o_mds_stat is-total" t-on-click="() => this.openDesigns('total')"><span t-esc="state.data.counts.total"/><small>Total designs</small></button>
+                    <button class="o_mds_stat is-draft" t-on-click="() => this.openDesigns('draft')"><span t-esc="state.data.counts.draft"/><small>Drafts</small></button>
+                    <button class="o_mds_stat is-pending" t-on-click="() => this.openDesigns('pending')"><span t-esc="state.data.counts.pending"/><small>Pending approval</small></button>
+                    <button class="o_mds_stat is-approved" t-on-click="() => this.openDesigns('approved')"><span t-esc="state.data.counts.approved"/><small>Approved</small></button>
+                    <button class="o_mds_stat is-published" t-on-click="() => this.openDesigns('published')"><span t-esc="state.data.counts.published"/><small>Published</small></button>
+                    <button class="o_mds_stat is-templates" t-on-click="openTemplates"><span t-esc="state.data.counts.templates"/><small>Templates</small></button>
+                </section>
+                <section>
+                    <h2>Start a design</h2>
+                    <div class="o_mds_quick">
+                        <button t-foreach="state.data.quick_actions" t-as="action" t-key="action.key" class="o_mds_start" t-att-class="'is-' + action.key" t-on-click="() => this.quickCreate(action)">
+                            <span class="o_mds_start_sheet" t-att-style="sheetStyle(action)"/>
+                            <strong t-esc="action.label"/>
+                            <span t-esc="action.width + ' × ' + action.height + ' ' + action.unit"/>
+                        </button>
+                    </div>
+                </section>
+                <section class="o_mds_columns">
+                    <div>
+                        <h2>Recently created</h2>
+                        <div t-if="!state.data.recent_designs.length" class="o_mds_empty">
+                            <p>No designs yet. Start with a poster, a banner, or a social post.</p>
+                        </div>
+                        <div class="o_mds_cards">
+                            <button t-foreach="state.data.recent_designs" t-as="design" t-key="design.id" class="o_mds_card" t-on-click="() => this.openDesign(design.id)">
+                                <img t-if="design.has_thumbnail" t-att-src="'/web/image/marketing.design/' + design.id + '/thumbnail'" alt=""/>
+                                <div t-else="" class="o_mds_card_fallback"/>
+                                <strong t-esc="design.name"/>
+                                <span class="o_mds_pill" t-att-class="'is-' + design.state" t-esc="stateLabel(design.state)"/>
+                            </button>
+                        </div>
+                    </div>
+                    <div>
+                        <h2>Recently used templates</h2>
+                        <div t-if="!state.data.used_templates.length" class="o_mds_empty">
+                            <p>Templates you use will appear here.</p>
+                        </div>
+                        <div class="o_mds_cards">
+                            <button t-foreach="state.data.used_templates" t-as="template" t-key="template.id" class="o_mds_card" t-on-click="() => this.useTemplate(template.id)">
+                                <img t-if="template.has_thumbnail" t-att-src="'/web/image/marketing.design.template/' + template.id + '/thumbnail'" alt=""/>
+                                <div t-else="" class="o_mds_card_fallback"/>
+                                <strong t-esc="template.name"/>
+                                <span t-esc="template.category"/>
+                            </button>
+                        </div>
+                        <h2 class="mt-4">Templates</h2>
+                        <div class="o_mds_cards">
+                            <button t-foreach="state.data.recent_templates" t-as="template" t-key="template.id" class="o_mds_card" t-on-click="() => this.useTemplate(template.id)">
+                                <img t-if="template.has_thumbnail" t-att-src="'/web/image/marketing.design.template/' + template.id + '/thumbnail'" alt=""/>
+                                <div t-else="" class="o_mds_card_fallback"/>
+                                <strong t-esc="template.name"/>
+                                <span t-esc="template.category"/>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+                <section>
+                    <h2>Categories</h2>
+                    <div class="o_mds_categories">
+                        <button t-foreach="state.data.categories" t-as="category" t-key="category.id" class="o_mds_category" t-on-click="() => this.openCategory(category.id)">
+                            <strong t-esc="category.name"/>
+                            <span t-esc="category.count + ' designs'"/>
+                        </button>
+                    </div>
+                </section>
+            </t>
+        </div>
+    </t>
+</templates>

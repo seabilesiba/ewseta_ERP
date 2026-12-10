@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 {
     'name': 'EWSETA Website CMS',
-    'version': '19.0.1.5.4',
+    'version': '19.0.1.6.1',
     'category': 'Website/Website',
     'summary': 'Backend CMS for EWSETA public website content',
     'description': """
@@ -56,4 +56,3 @@ Role-based access for Marketing, HR, Supply Chain, and Website Administrators.
     'application': True,
     'license': 'LGPL-3',
     'author': 'EWSETA',
-}

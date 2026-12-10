@@ -225,3 +225,47 @@ class Website(models.Model):
         if card and card.static_image_url:
             return card.static_image_url
         return fallback_static_url or False
+
+    def proc_cms_ceo_models_available(self):
+        """True when proc_cms CEO models are loaded (module upgraded)."""
+        self.ensure_one()
+        return "proc.cms.ceo.landing" in self.env
+
+    def proc_cms_ceo_landing(self):
+        self.ensure_one()
+        if not self.proc_cms_ceo_models_available():
+            return False
+        return (
+            self.env["proc.cms.ceo.landing"]
+            .sudo()
+            .search(
+                [("active", "=", True), ("website_id", "=", self.id)],
+                limit=1,
+            )
+        )
+
+    def proc_cms_ceo_survey_links(self):
+        self.ensure_one()
+        if "proc.cms.ceo.survey.link" not in self.env:
+            return []
+        return (
+            self.env["proc.cms.ceo.survey.link"]
+            .sudo()
+            .search(
+                [("active", "=", True), ("website_id", "=", self.id)],
+                order="sequence",
+            )
+        )
+
+    def proc_cms_ceo_pillars(self):
+        self.ensure_one()
+        if "proc.cms.ceo.pillar" not in self.env:
+            return []
+        return (
+            self.env["proc.cms.ceo.pillar"]
+            .sudo()
+            .search(
+                [("active", "=", True), ("website_id", "=", self.id)],
+                order="sequence",
+            )
+        )

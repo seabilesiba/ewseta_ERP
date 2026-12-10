@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="action_proc_cms_ceo_preview_website" model="ir.actions.act_url">
+        <field name="name">View CEO Office</field>
+        <field name="url">/ceo-office</field>
+        <field name="target">new</field>
+    </record>
+
+    <record id="action_proc_cms_ceo_open_survey_links" model="ir.actions.server">
+        <field name="name">CEO survey links</field>
+        <field name="model_id" ref="model_proc_cms_ceo_landing"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+action = {
+    'type': 'ir.actions.act_window',
+    'name': 'Survey links',
+    'res_model': 'proc.cms.ceo.survey.link',
+    'view_mode': 'list,form',
+    'domain': [('website_id', '=', record.website_id.id)],
+    'context': {'default_website_id': record.website_id.id},
+}
+        ]]></field>
+    </record>
+
+    <record id="action_proc_cms_ceo_open_pillars" model="ir.actions.server">
+        <field name="name">CEO RCGL pillars</field>
+        <field name="model_id" ref="model_proc_cms_ceo_landing"/>
+        <field name="state">code</field>
+        <field name="code"><![CDATA[
+action = {
+    'type': 'ir.actions.act_window',
+    'name': 'Governance pillars',
+    'res_model': 'proc.cms.ceo.pillar',
+    'view_mode': 'list,form',
+    'domain': [('website_id', '=', record.website_id.id)],
+    'context': {'default_website_id': record.website_id.id},
+}
+        ]]></field>
+    </record>
+
+    <record id="proc_cms_ceo_landing_view_list" model="ir.ui.view">
+        <field name="name">proc.cms.ceo.landing.list</field>
+        <field name="model">proc.cms.ceo.landing</field>
+        <field name="arch" type="xml">
+            <list string="CEO landing pages" class="proc-cms-ceo-landing-list" decoration-muted="not active">
+                <field name="name"/>
+                <field name="website_id" groups="website.group_multi_website"/>
+                <field name="title"/>
+                <field name="hero_section_active" widget="boolean_toggle" string="Hero"/>
+                <field name="surveys_section_active" widget="boolean_toggle" string="Surveys"/>
+                <field name="rcgl_section_active" widget="boolean_toggle" string="RCGL"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="proc_cms_ceo_landing_view_form" model="ir.ui.view">
+        <field name="name">proc.cms.ceo.landing.form</field>
+        <field name="model">proc.cms.ceo.landing</field>
+        <field name="arch" type="xml">
+            <form string="CEO Office landing" class="proc-cms-form proc-cms-ceo-landing-form">
+                <header>
+                    <button type="action"
+                            name="%(action_proc_cms_ceo_preview_website)d"
+                            string="View /ceo-office"
+                            class="btn-primary"
+                            icon="fa-external-link"/>
+                </header>
+                <sheet>
+                    <widget name="web_ribbon" title="Archived" bg_color="text-bg-danger" invisible="active"/>
+
+                    <div class="oe_button_box" name="button_box">
+                        <button type="action"
+                                name="%(action_proc_cms_ceo_open_survey_links)d"
+                                class="oe_stat_button"
+                                icon="fa-list-alt">
+                            <span class="o_stat_text">Survey links</span>
+                        </button>
+                        <button type="action"
+                                name="%(action_proc_cms_ceo_open_pillars)d"
+                                class="oe_stat_button"
+                                icon="fa-institution">
+                            <span class="o_stat_text">RCGL pillars</span>
+                        </button>
+                    </div>
+
+                    <div class="oe_title proc-cms-form-title">
+                        <h1>
+                            <field name="title" placeholder="Landing page headline"/>
+                        </h1>
+                        <p class="proc-cms-form-title__sub">
+                            <field name="name" class="oe_inline" readonly="1"/>
+                            ·
+                            <field name="website_id" class="oe_inline" options="{'no_open': True}"/>
+                        </p>
+                    </div>
+
+                    <div class="proc-cms-form-hero proc-cms-ceo-landing-form__hero">
+                        <div>
+                            <span class="proc-cms-form-hero__label">Page published</span>
+                            <div class="mt-1">
+                                <field name="active" widget="boolean_toggle"/>
+                            </div>
+                        </div>
+                        <div class="proc-cms-form-hero__chips proc-cms-ceo-landing-form__status">
+                            <span class="proc-cms-chip"><i class="fa fa-picture-o"/> Hero</span>
+                            <span class="proc-cms-chip"><i class="fa fa-list-alt"/> Surveys</span>
+                            <span class="proc-cms-chip"><i class="fa fa-institution"/> RCGL</span>
+                        </div>
+                    </div>
+
+                    <p class="proc-cms-form-hint">
+                        Turn sections on or off for <strong>/ceo-office</strong>. Survey cards are managed under
+                        <strong>Survey links</strong>; RCGL cards under <strong>Governance pillars</strong>
+                        (only when RCGL is enabled).
+                    </p>
+
+                    <div class="proc-cms-ceo-section-grid">
+                        <div class="proc-cms-form-card proc-cms-ceo-section-tile proc-cms-ceo-section-tile--hero">
+                            <div class="proc-cms-form-card__head">Hero section</div>
+                            <div class="proc-cms-ceo-section-tile__toggle">
+                                <span>Show on website</span>
+                                <field name="hero_section_active" widget="boolean_toggle" nolabel="1"/>
+                            </div>
+                        </div>
+                        <div class="proc-cms-form-card proc-cms-ceo-section-tile proc-cms-ceo-section-tile--surveys">
+                            <div class="proc-cms-form-card__head">Surveys section</div>
+                            <div class="proc-cms-ceo-section-tile__toggle">
+                                <span>Show on website</span>
+                                <field name="surveys_section_active" widget="boolean_toggle" nolabel="1"/>
+                            </div>
+                        </div>
+                        <div class="proc-cms-form-card proc-cms-ceo-section-tile proc-cms-ceo-section-tile--rcgl">
+                            <div class="proc-cms-form-card__head">RCGL section</div>
+                            <div class="proc-cms-ceo-section-tile__toggle">
+                                <span>Show on website</span>
+                                <field name="rcgl_section_active" widget="boolean_toggle" nolabel="1"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <notebook class="proc-cms-form-notebook proc-cms-ceo-notebook">
+                        <page string="Hero" name="hero" icon="fa-picture-o">
+                            <group invisible="not hero_section_active">
+                                <group>
+                                    <field name="eyebrow"/>
+                                    <field name="cta_label"/>
+                                    <field name="cta_url"/>
+                                </group>
+                                <group>
+                                    <field name="hero_image" widget="image" filename="hero_image_filename"/>
+                                    <field name="hero_image_filename" invisible="1"/>
+                                    <field name="hero_image_url"/>
+                                    <field name="hero_web_url" readonly="1"/>
+                                </group>
+                            </group>
+                            <field name="body" invisible="not hero_section_active"/>
+                            <p class="proc-cms-form-hint text-muted" invisible="hero_section_active">
+                                Hero section is hidden on the public site. Enable it above to edit copy and media.
+                            </p>
+                        </page>
+                        <page string="Surveys" name="surveys" icon="fa-list-alt">
+                            <group invisible="not surveys_section_active">
+                                <field name="surveys_eyebrow"/>
+                                <field name="surveys_title"/>
+                                <field name="surveys_lead"/>
+                            </group>
+                            <p class="proc-cms-form-hint text-muted" invisible="surveys_section_active">
+                                Surveys block is hidden on the public site.
+                            </p>
+                            <p class="proc-cms-form-hint" invisible="not surveys_section_active">
+                                Add individual survey cards via the <strong>Survey links</strong> stat button
+                                (or CEO Office CMS → Survey links).
+                            </p>
+                        </page>
+                        <page string="RCGL" name="rcgl" icon="fa-institution">
+                            <group invisible="not rcgl_section_active">
+                                <field name="rcgl_eyebrow"/>
+                                <field name="rcgl_title"/>
+                                <field name="rcgl_lead"/>
+                            </group>
+                            <p class="proc-cms-form-hint text-muted" invisible="rcgl_section_active">
+                                RCGL block is hidden on the public site.
+                            </p>
+                            <p class="proc-cms-form-hint" invisible="not rcgl_section_active">
+                                Edit the four pillar cards via <strong>RCGL pillars</strong> in the menu or the stat button.
+                            </p>
+                        </page>
+                        <page string="Settings" name="settings" icon="fa-cog">
+                            <group>
+                                <field name="name"/>
+                                <field name="website_id"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_proc_cms_ceo_landing_editor" model="ir.actions.server">
+        <field name="name">CEO landing page</field>
+        <field name="model_id" ref="model_proc_cms_ceo_landing"/>
+        <field name="state">code</field>
+        <field name="code">action = model.action_open_ceo_landing_editor()</field>
+    </record>
+
+    <record id="action_proc_cms_ceo_landing_list" model="ir.actions.act_window">
+        <field name="name">CEO landing (all sites)</field>
+        <field name="res_model">proc.cms.ceo.landing</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="proc_cms_ceo_survey_view_list" model="ir.ui.view">
+        <field name="name">proc.cms.ceo.survey.link.list</field>
+        <field name="model">proc.cms.ceo.survey.link</field>
+        <field name="arch" type="xml">
+            <list string="CEO survey links" class="proc-cms-ceo-survey-list" default_order="sequence" decoration-muted="not active">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="survey_id"/>
+                <field name="link_label" optional="show"/>
+                <field name="website_id" groups="website.group_multi_website" optional="hide"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="proc_cms_ceo_survey_view_form" model="ir.ui.view">
+        <field name="name">proc.cms.ceo.survey.link.form</field>
+        <field name="model">proc.cms.ceo.survey.link</field>
+        <field name="arch" type="xml">
+            <form string="CEO survey link" class="proc-cms-form proc-cms-ceo-survey-form">
+                <sheet>
+                    <widget name="web_ribbon" title="Hidden" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title proc-cms-form-title">
+                        <h1>
+                            <field name="name" placeholder="Card title on /ceo-office"/>
+                        </h1>
+                        <p class="proc-cms-form-title__sub">Survey card · Surveys section</p>
+                    </div>
+                    <div class="proc-cms-form-hero">
+                        <div>
+                            <span class="proc-cms-form-hero__label">Visible on site</span>
+                            <div class="mt-1">
+                                <field name="active" widget="boolean_toggle"/>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="proc-cms-form-hero__label">Order</span>
+                            <div class="mt-1 proc-cms-ceo-survey-form__sequence">
+                                <field name="sequence" nolabel="1"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proc-cms-form-grid">
+                        <div class="proc-cms-form-card">
+                            <div class="proc-cms-form-card__head">Survey</div>
+                            <group>
+                                <field name="survey_id"/>
+                                <field name="survey_start_url" readonly="1" widget="url"/>
+                                <field name="link_label"/>
+                                <field name="website_id"/>
+                            </group>
+                        </div>
+                        <div class="proc-cms-form-card">
+                            <div class="proc-cms-form-card__head">Description</div>
+                            <field name="description" nolabel="1"/>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_proc_cms_ceo_survey_link" model="ir.actions.act_window">
+        <field name="name">CEO survey links</field>
+        <field name="res_model">proc.cms.ceo.survey.link</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="proc_cms_ceo_pillar_view_list" model="ir.ui.view">
+        <field name="name">proc.cms.ceo.pillar.list</field>
+        <field name="model">proc.cms.ceo.pillar</field>
+        <field name="arch" type="xml">
+            <list string="CEO RCGL pillars" class="proc-cms-ceo-pillar-list" default_order="sequence" decoration-muted="not active">
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="pillar_type" widget="badge"
+                       decoration-warning="pillar_type == 'risk'"
+                       decoration-info="pillar_type == 'compliance'"
+                       decoration-success="pillar_type == 'governance'"
+                       decoration-danger="pillar_type == 'legal'"/>
+                <field name="title"/>
+                <field name="icon_color" optional="hide"/>
+                <field name="active" widget="boolean_toggle"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="proc_cms_ceo_pillar_view_form" model="ir.ui.view">
+        <field name="name">proc.cms.ceo.pillar.form</field>
+        <field name="model">proc.cms.ceo.pillar</field>
+        <field name="arch" type="xml">
+            <form string="CEO RCGL pillar" class="proc-cms-form proc-cms-ceo-pillar-form">
+                <sheet>
+                    <widget name="web_ribbon" title="Hidden" bg_color="text-bg-danger" invisible="active"/>
+                    <div class="oe_title proc-cms-form-title">
+                        <h1>
+                            <field name="title" placeholder="Card title on /ceo-office"/>
+                        </h1>
+                        <p class="proc-cms-form-title__sub">
+                            <field name="name" class="oe_inline"/>
+                            · RCGL section
+                        </p>
+                    </div>
+                    <div class="proc-cms-form-hero">
+                        <div>
+                            <span class="proc-cms-form-hero__label">Pillar</span>
+                            <div class="mt-1">
+                                <field name="pillar_type" widget="badge"
+                                       decoration-warning="pillar_type == 'risk'"
+                                       decoration-info="pillar_type == 'compliance'"
+                                       decoration-success="pillar_type == 'governance'"
+                                       decoration-danger="pillar_type == 'legal'"/>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="proc-cms-form-hero__label">Order</span>
+                            <div class="mt-1 proc-cms-ceo-pillar-form__sequence">
+                                <field name="sequence" nolabel="1"/>
+                            </div>
+                        </div>
+                        <div>
+                            <span class="proc-cms-form-hero__label">Visible on site</span>
+                            <div class="mt-1">
+                                <field name="active" widget="boolean_toggle"/>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="proc-cms-form-grid">
+                        <div class="proc-cms-form-card">
+                            <div class="proc-cms-form-card__head">Appearance</div>
+                            <group>
+                                <field name="icon"/>
+                                <field name="icon_color"/>
+                                <field name="link_label"/>
+                                <field name="link_url" widget="url"/>
+                                <field name="website_id"/>
+                            </group>
+                        </div>
+                        <div class="proc-cms-form-card">
+                            <div class="proc-cms-form-card__head">Body</div>
+                            <field name="description" nolabel="1"/>
+                        </div>
+                    </div>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_proc_cms_ceo_pillar" model="ir.actions.act_window">
+        <field name="name">CEO governance pillars</field>
+        <field name="res_model">proc.cms.ceo.pillar</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+</odoo>

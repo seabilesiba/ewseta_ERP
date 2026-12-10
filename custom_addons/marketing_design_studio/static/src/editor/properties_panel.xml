@@ -1,0 +1,144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="marketing_design_studio.Properties">
+        <aside class="o_mds_right" t-if="!props.collapsed">
+            <h3>Properties</h3>
+            <t t-if="props.selection.type === 'none'">
+                <p class="o_mds_hint">Click a heading, shape, or picture. Its colour and rotation show up here.</p>
+                <button type="button" class="o_mds_fold" t-att-class="{ 'is-open': isOpen('canvas') }" t-on-click="() => this.toggleSection('canvas')">Canvas colour</button>
+                <div t-if="isOpen('canvas')" class="o_mds_fold_body">
+                    <label>Background</label>
+                    <input type="color" t-on-change="(event) => props.onBackground(event.target.value)"/>
+                    <label>Gradient</label>
+                    <div class="o_mds_color_row">
+                        <input type="color" t-att-value="props.gradientStart" t-on-change="(event) => props.onGradientStart(event.target.value)"/>
+                        <input type="color" t-att-value="props.gradientEnd" t-on-change="(event) => props.onGradientEnd(event.target.value)"/>
+                        <button class="btn btn-light" t-on-click="props.onGradient">Apply</button>
+                    </div>
+                    <button class="btn btn-light w-100 mt-2" t-on-click="props.onTransparent">Transparent background</button>
+                    <label class="mt-3">Canvas</label>
+                    <div t-esc="props.dimensions"/>
+                </div>
+            </t>
+            <t t-elif="props.selection.type === 'multi'">
+                <p t-esc="props.selection.count + ' elements selected'"/>
+                <button class="btn btn-light w-100 mb-2" t-on-click="props.onGroup">Group</button>
+                <button class="btn btn-light w-100" t-on-click="props.onDelete">Delete</button>
+            </t>
+            <t t-else="">
+                <label>Name</label>
+                <input class="form-control" t-att-value="props.selection.name" t-on-change="(event) => props.onProperty('mdsName', event.target.value)"/>
+                <button type="button" class="o_mds_fold" t-att-class="{ 'is-open': isOpen('place') }" t-on-click="() => this.toggleSection('place')">Place on the poster</button>
+                <div t-if="isOpen('place')" class="o_mds_fold_body">
+                    <div class="o_mds_align">
+                        <button t-on-click="() => props.onAlign('left')" title="Align left">Left</button>
+                        <button t-on-click="() => props.onAlign('center')" title="Align center">Center</button>
+                        <button t-on-click="() => props.onAlign('right')" title="Align right">Right</button>
+                        <button t-on-click="() => props.onAlign('top')" title="Align top">Top</button>
+                        <button t-on-click="() => props.onAlign('middle')" title="Align middle">Middle</button>
+                        <button t-on-click="() => props.onAlign('bottom')" title="Align bottom">Bottom</button>
+                    </div>
+                </div>
+                <t t-if="props.selection.type === 'text'">
+                    <button type="button" class="o_mds_fold" t-att-class="{ 'is-open': isOpen('text') }" t-on-click="() => this.toggleSection('text')">Text</button>
+                    <div t-if="isOpen('text')" class="o_mds_fold_body">
+                    <label>Font</label>
+                    <select class="form-select" t-on-change="(event) => props.onProperty('fontFamily', event.target.value)">
+                        <option t-foreach="props.fonts" t-as="font" t-key="font" t-att-value="font" t-att-selected="font === props.selection.fontFamily" t-esc="font"/>
+                    </select>
+                    <label>Size</label>
+                    <input type="number" class="form-control" min="8" max="400" t-att-value="props.selection.fontSize" t-on-change="(event) => props.onProperty('fontSize', parseFloat(event.target.value))"/>
+                    <div class="o_mds_align">
+                        <button t-att-class="{ 'is-active': props.selection.bold }" t-on-click="() => props.onProperty('fontWeight', !props.selection.bold)">B</button>
+                        <button t-att-class="{ 'is-active': props.selection.italic }" t-on-click="() => props.onProperty('fontStyle', !props.selection.italic)">I</button>
+                        <button t-att-class="{ 'is-active': props.selection.underline }" t-on-click="() => props.onProperty('underline', !props.selection.underline)">U</button>
+                    </div>
+                    <label>Alignment</label>
+                    <select class="form-select" t-on-change="(event) => props.onProperty('textAlign', event.target.value)">
+                        <option value="left" t-att-selected="props.selection.textAlign === 'left'">Left</option>
+                        <option value="center" t-att-selected="props.selection.textAlign === 'center'">Center</option>
+                        <option value="right" t-att-selected="props.selection.textAlign === 'right'">Right</option>
+                    </select>
+                    <div class="o_mds_slider">
+                        <div class="o_mds_slider_label">
+                            <label>Letter spacing</label>
+                            <span t-esc="points(props.selection.charSpacing)"/>
+                        </div>
+                        <input type="range" min="-200" max="800" t-att-value="props.selection.charSpacing" t-on-input="(event) => this.slide('charSpacing', event, false)" t-on-change="(event) => this.slide('charSpacing', event, true)"/>
+                    </div>
+                    <div class="o_mds_slider">
+                        <div class="o_mds_slider_label">
+                            <label>Line spacing</label>
+                            <span t-esc="props.selection.lineHeight"/>
+                        </div>
+                        <input type="range" min="0.8" max="3" step="0.05" t-att-value="props.selection.lineHeight" t-on-input="(event) => this.slide('lineHeight', event, false)" t-on-change="(event) => this.slide('lineHeight', event, true)"/>
+                    </div>
+                    </div>
+                </t>
+                <button type="button" class="o_mds_fold" t-att-class="{ 'is-open': isOpen('colour') }" t-on-click="() => this.toggleSection('colour')">Colour</button>
+                <div t-if="isOpen('colour')" class="o_mds_fold_body">
+                <label>Fill</label>
+                <div class="o_mds_color_row">
+                    <input type="color" t-att-value="props.hex(props.selection.fill)" t-on-input="(event) => props.onProperty('fill', event.target.value, false)" t-on-change="(event) => props.onProperty('fill', event.target.value, true)"/>
+                    <span t-esc="props.hex(props.selection.fill)"/>
+                </div>
+                <label>Border</label>
+                <div class="o_mds_color_row">
+                    <input type="color" t-att-value="props.hex(props.selection.stroke)" t-on-input="(event) => props.onProperty('stroke', event.target.value, false)" t-on-change="(event) => props.onProperty('stroke', event.target.value, true)"/>
+                    <span t-esc="props.hex(props.selection.stroke)"/>
+                </div>
+                <input type="number" class="form-control" min="0" max="40" t-att-value="props.selection.strokeWidth" t-on-change="(event) => props.onProperty('strokeWidth', parseFloat(event.target.value))"/>
+                </div>
+                <button type="button" class="o_mds_fold" t-att-class="{ 'is-open': isOpen('rotate') }" t-on-click="() => this.toggleSection('rotate')">Rotate and fade</button>
+                <div t-if="isOpen('rotate')" class="o_mds_fold_body">
+                <div class="o_mds_slider">
+                    <div class="o_mds_slider_label">
+                        <label>Opacity</label>
+                        <span t-esc="percent(props.selection.opacity)"/>
+                    </div>
+                    <input type="range" min="0.05" max="1" step="0.05" t-att-value="props.selection.opacity" t-on-input="(event) => this.slide('opacity', event, false)" t-on-change="(event) => this.slide('opacity', event, true)"/>
+                </div>
+                <div class="o_mds_slider">
+                    <div class="o_mds_slider_label">
+                        <label>Rotation</label>
+                        <span t-esc="degrees(props.selection.angle)"/>
+                    </div>
+                    <input type="range" min="0" max="360" t-att-value="props.selection.angle" t-on-input="(event) => this.slide('angle', event, false)" t-on-change="(event) => this.slide('angle', event, true)"/>
+                    <div class="o_mds_turn">
+                        <button type="button" title="Turn left" t-on-click="() => this.turn(-90)">Turn left</button>
+                        <button type="button" title="Turn right" t-on-click="() => this.turn(90)">Turn right</button>
+                        <button type="button" title="Turn halfway" t-on-click="() => this.turn(180)">Turn 180°</button>
+                    </div>
+                </div>
+                <div class="o_mds_slider">
+                    <div class="o_mds_slider_label">
+                        <label>Shadow</label>
+                        <span t-esc="points(props.selection.shadowBlur)"/>
+                    </div>
+                    <input type="range" min="0" max="40" t-att-value="props.selection.shadowBlur" t-on-input="(event) => this.slide('shadowBlur', event, false)" t-on-change="(event) => this.slide('shadowBlur', event, true)"/>
+                </div>
+                </div>
+                <t t-if="props.selection.type === 'image'">
+                    <button type="button" class="o_mds_fold" t-att-class="{ 'is-open': isOpen('picture') }" t-on-click="() => this.toggleSection('picture')">Picture</button>
+                    <div t-if="isOpen('picture')" class="o_mds_fold_body">
+                    <label>Rounded corners</label>
+                    <input type="range" min="0" max="200" t-att-value="props.selection.radius" t-on-change="(event) => props.onProperty('radius', parseFloat(event.target.value))"/>
+                    <label>Crop X</label>
+                    <input type="number" class="form-control" min="0" t-att-value="props.selection.cropX" t-on-change="(event) => props.onProperty('cropX', parseFloat(event.target.value))"/>
+                    <label>Crop Y</label>
+                    <input type="number" class="form-control" min="0" t-att-value="props.selection.cropY" t-on-change="(event) => props.onProperty('cropY', parseFloat(event.target.value))"/>
+                    <div class="o_mds_align">
+                        <button t-on-click="() => props.onProperty('flipX', true)">Flip horizontal</button>
+                        <button t-on-click="() => props.onProperty('flipY', true)">Flip vertical</button>
+                    </div>
+                    <button class="btn btn-light w-100 mt-2" t-on-click="props.onSetBackground">Set as background</button>
+                    </div>
+                </t>
+                <div class="o_mds_actions">
+                    <button class="btn btn-light" t-on-click="props.onDuplicate">Duplicate</button>
+                    <button class="btn o_mds_danger" t-on-click="props.onDelete">Delete</button>
+                </div>
+            </t>
+        </aside>
+    </t>
+</templates>

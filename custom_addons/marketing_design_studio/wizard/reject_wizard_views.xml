@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_marketing_design_reject_wizard" model="ir.ui.view">
+        <field name="name">marketing.design.reject.wizard.form</field>
+        <field name="model">marketing.design.reject.wizard</field>
+        <field name="arch" type="xml">
+            <form>
+                <group>
+                    <field name="design_id" invisible="1"/>
+                    <field name="reason" placeholder="Explain what needs to change"/>
+                </group>
+                <footer>
+                    <button name="action_reject" type="object" string="Return design" class="btn-primary"/>
+                    <button string="Cancel" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+    <record id="action_reject_wizard" model="ir.actions.act_window">
+        <field name="name">Return for corrections</field>
+        <field name="res_model">marketing.design.reject.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+        <field name="binding_model_id" ref="model_marketing_design"/>
+        <field name="context">{'default_design_id': active_id}</field>
+    </record>
+</odoo>

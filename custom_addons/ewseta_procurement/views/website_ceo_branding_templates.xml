@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="ceo_office_request_flag_head" inherit_id="web.frontend_layout" name="CEO Office path flag (head)" priority="90">
+        <xpath expr="//head" position="inside">
+            <t t-set="ew_ceo_office_layout" t-value="website.proc_ceo_office_layout_active()"/>
+        </xpath>
+    </template>
+
+    <template id="ceo_office_favicon" inherit_id="proc_cms.proc_cms_favicon" name="CEO Office favicon" priority="110">
+        <xpath expr="//t[@t-set='cms_favicon']" position="before">
+            <t t-set="ew_ceo_office_layout" t-value="website.proc_ceo_office_layout_active()"/>
+        </xpath>
+        <xpath expr="//t[@t-set='cms_favicon']" position="replace">
+            <t t-set="cms_favicon" t-value="ew_ceo_office_layout and '/ewseta_procurement/static/src/img/favicon.ico' or website.proc_cms_favicon_url()"/>
+        </xpath>
+        <xpath expr="//link[@rel='icon']" position="replace">
+            <link type="image/x-icon" rel="icon" t-att-href="cms_favicon"/>
+        </xpath>
+        <xpath expr="//link[@rel='shortcut icon']" position="replace">
+            <link type="image/x-icon" rel="shortcut icon" t-att-href="cms_favicon"/>
+        </xpath>
+    </template>
+
+    <template id="ceo_office_header_logo" inherit_id="proc_cms.proc_cms_header_logo" name="CEO Office navbar logo" priority="60">
+        <xpath expr="//t[@t-set='cms_logo']" position="replace">
+            <t t-set="cms_logo" t-value="ew_ceo_office_layout and '/ewseta_procurement/static/src/img/ewseta_logo.png' or website.proc_cms_logo_url()"/>
+        </xpath>
+    </template>
+
+</odoo>

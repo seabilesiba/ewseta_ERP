@@ -1,4 +1,8 @@
+from urllib.parse import unquote
+
 from odoo import api, models
+
+from .ir_http import CEO_OFFICE_HOME_PATH
 
 # Backend / frontend editor menus — not for service-provider accounts.
 _EW_WEBSITE_GROUP_XMLIDS = (
@@ -34,6 +38,31 @@ class ResUsers(models.Model):
         if self.has_group("base.group_system"):
             return False
         return self._ew_is_service_provider_only_user()
+
+    def _ew_prefers_ceo_office_website_home(self):
+        """CEO Office users open the Website app on /ceo-office, not procurement /."""
+        self.ensure_one()
+        if self.has_group("base.group_system"):
+            return False
+        if self.has_group("ewseta_procurement.group_rfq_admin"):
+            return False
+        if self.has_group("ewseta_procurement.group_ceo_office"):
+            return True
+        if self.has_group("proc_cms.group_proc_cms_manager"):
+            return False
+        return self.has_group("proc_cms.group_proc_cms_ceo_office")
+
+    def _ew_normalize_ceo_office_redirect(self, redirect=None):
+        """CEO Office users should land on the public CEO site, not procurement / or /web."""
+        self.ensure_one()
+        if not self._ew_prefers_ceo_office_website_home():
+            return redirect
+        if not redirect:
+            return CEO_OFFICE_HOME_PATH
+        path = unquote(redirect).split("?")[0].rstrip("/") or "/"
+        if path in ("/web", "/"):
+            return CEO_OFFICE_HOME_PATH
+        return redirect
 
     def _ew_allowed_application_root_menu_ids(self):
         """Menu roots this user may open as apps (empty recordset = none)."""

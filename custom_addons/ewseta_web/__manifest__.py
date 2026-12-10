@@ -6,7 +6,7 @@
     'name': 'EWSETA Website',
 
     # The version of the module, following Odoo best practices.
-    'version': '19.0.1.9.48',
+    'version': '19.0.1.9.50',
 
     # Category under which module will be grouped in Odoo.
     'category': 'Website/Website',

@@ -1,0 +1,159 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="rule_design_company" model="ir.rule">
+        <field name="name">Designs: multi-company</field>
+        <field name="model_id" ref="model_marketing_design"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_design_user_read" model="ir.rule">
+        <field name="name">Designs: users read their own</field>
+        <field name="model_id" ref="model_marketing_design"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_marketing_user'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_design_user_write" model="ir.rule">
+        <field name="name">Designs: users edit their drafts</field>
+        <field name="model_id" ref="model_marketing_design"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('state', '=', 'draft')]</field>
+        <field name="groups" eval="[(4, ref('group_marketing_user'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_design_user_unlink" model="ir.rule">
+        <field name="name">Designs: users archive their drafts</field>
+        <field name="model_id" ref="model_marketing_design"/>
+        <field name="domain_force">[('user_id', '=', user.id), ('state', '=', 'draft')]</field>
+        <field name="groups" eval="[(4, ref('group_marketing_user'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+    </record>
+    <record id="rule_design_manager" model="ir.rule">
+        <field name="name">Designs: managers see company records</field>
+        <field name="model_id" ref="model_marketing_design"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_marketing_manager'))]"/>
+    </record>
+
+    <record id="rule_template_company" model="ir.rule">
+        <field name="name">Templates: multi-company</field>
+        <field name="model_id" ref="model_marketing_design_template"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_template_user" model="ir.rule">
+        <field name="name">Templates: users read published</field>
+        <field name="model_id" ref="model_marketing_design_template"/>
+        <field name="domain_force">[('published', '=', True)]</field>
+        <field name="groups" eval="[(4, ref('group_marketing_user'))]"/>
+        <field name="perm_write" eval="False"/>
+        <field name="perm_create" eval="False"/>
+        <field name="perm_unlink" eval="False"/>
+    </record>
+    <record id="rule_template_manager" model="ir.rule">
+        <field name="name">Templates: managers manage company templates</field>
+        <field name="model_id" ref="model_marketing_design_template"/>
+        <field name="domain_force">[(1, '=', 1)]</field>
+        <field name="groups" eval="[(4, ref('group_marketing_manager'))]"/>
+    </record>
+
+    <record id="rule_category_company" model="ir.rule">
+        <field name="name">Categories: multi-company</field>
+        <field name="model_id" ref="model_marketing_design_category"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_size_company" model="ir.rule">
+        <field name="name">Canvas sizes: multi-company</field>
+        <field name="model_id" ref="model_marketing_design_size"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_media_company" model="ir.rule">
+        <field name="name">Media: multi-company</field>
+        <field name="model_id" ref="model_marketing_design_media"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_media_user_write" model="ir.rule">
+        <field name="name">Media: users edit their uploads</field>
+        <field name="model_id" ref="model_marketing_design_media"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_marketing_user'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_create" eval="False"/>
+    </record>
+    <record id="rule_media_manager" model="ir.rule">
+        <field name="name">Media: managers manage company media</field>
+        <field name="model_id" ref="model_marketing_design_media"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_marketing_manager'))]"/>
+        <field name="perm_read" eval="False"/>
+        <field name="perm_create" eval="False"/>
+    </record>
+
+    <record id="rule_brand_company" model="ir.rule">
+        <field name="name">Brand kits: multi-company</field>
+        <field name="model_id" ref="model_marketing_design_brand"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_color_company" model="ir.rule">
+        <field name="name">Brand colours: multi-company</field>
+        <field name="model_id" ref="model_marketing_design_brand_color"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+
+    <record id="rule_version_company" model="ir.rule">
+        <field name="name">Versions: multi-company</field>
+        <field name="model_id" ref="model_marketing_design_version"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_version_user" model="ir.rule">
+        <field name="name">Versions: users see their designs</field>
+        <field name="model_id" ref="model_marketing_design_version"/>
+        <field name="domain_force">[('design_id.user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_marketing_user'))]"/>
+    </record>
+    <record id="rule_version_manager" model="ir.rule">
+        <field name="name">Versions: managers see company history</field>
+        <field name="model_id" ref="model_marketing_design_version"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_marketing_manager'))]"/>
+    </record>
+
+    <record id="rule_export_company" model="ir.rule">
+        <field name="name">Exports: multi-company</field>
+        <field name="model_id" ref="model_marketing_design_export"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_export_user" model="ir.rule">
+        <field name="name">Exports: users see their own</field>
+        <field name="model_id" ref="model_marketing_design_export"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_marketing_user'))]"/>
+    </record>
+    <record id="rule_export_manager" model="ir.rule">
+        <field name="name">Exports: managers see company exports</field>
+        <field name="model_id" ref="model_marketing_design_export"/>
+        <field name="domain_force">[('company_id', 'in', company_ids)]</field>
+        <field name="groups" eval="[(4, ref('group_marketing_manager'))]"/>
+    </record>
+
+    <record id="rule_field_company" model="ir.rule">
+        <field name="name">Template fields: multi-company</field>
+        <field name="model_id" ref="model_marketing_template_field"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_field_option_company" model="ir.rule">
+        <field name="name">Template field options: multi-company</field>
+        <field name="model_id" ref="model_marketing_template_field_option"/>
+        <field name="domain_force">['|', ('company_id', '=', False), ('company_id', 'in', company_ids)]</field>
+    </record>
+    <record id="rule_favorite_user" model="ir.rule">
+        <field name="name">Favourites: own records</field>
+        <field name="model_id" ref="model_marketing_design_favorite"/>
+        <field name="domain_force">[('user_id', '=', user.id)]</field>
+        <field name="groups" eval="[(4, ref('group_marketing_user'))]"/>
+    </record>
+</odoo>

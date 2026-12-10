@@ -15,3 +15,12 @@ access_proc_cms_block_public,proc.cms.block public,model_proc_cms_block,base.gro
 access_proc_cms_page_public,proc.cms.page public,model_proc_cms_page,base.group_public,1,0,0,0
 access_proc_cms_policy_doc_public,proc.cms.policy.document public,model_proc_cms_policy_document,base.group_public,1,0,0,0
 access_proc_cms_footer_public,proc.cms.footer.link public,model_proc_cms_footer_link,base.group_public,1,0,0,0
+access_proc_cms_ceo_landing_ceo,proc.cms.ceo.landing ceo,model_proc_cms_ceo_landing,proc_cms.group_proc_cms_ceo_office,1,1,1,1
+access_proc_cms_ceo_survey_ceo,proc.cms.ceo.survey.link ceo,model_proc_cms_ceo_survey_link,proc_cms.group_proc_cms_ceo_office,1,1,1,1
+access_proc_cms_ceo_pillar_ceo,proc.cms.ceo.pillar ceo,model_proc_cms_ceo_pillar,proc_cms.group_proc_cms_ceo_office,1,1,1,1
+access_proc_cms_ceo_landing_manager,proc.cms.ceo.landing manager,model_proc_cms_ceo_landing,proc_cms.group_proc_cms_manager,1,1,1,1
+access_proc_cms_ceo_survey_manager,proc.cms.ceo.survey.link manager,model_proc_cms_ceo_survey_link,proc_cms.group_proc_cms_manager,1,1,1,1
+access_proc_cms_ceo_pillar_manager,proc.cms.ceo.pillar manager,model_proc_cms_ceo_pillar,proc_cms.group_proc_cms_manager,1,1,1,1
+access_proc_cms_ceo_landing_public,proc.cms.ceo.landing public,model_proc_cms_ceo_landing,base.group_public,1,0,0,0
+access_proc_cms_ceo_survey_public,proc.cms.ceo.survey.link public,model_proc_cms_ceo_survey_link,base.group_public,1,0,0,0
+access_proc_cms_ceo_pillar_public,proc.cms.ceo.pillar public,model_proc_cms_ceo_pillar,base.group_public,1,0,0,0

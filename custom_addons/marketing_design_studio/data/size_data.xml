@@ -1,0 +1,114 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="size_facebook_post" model="marketing.design.size">
+        <field name="name">Facebook Post</field>
+        <field name="code">facebook_post</field>
+        <field name="design_type">facebook_post</field>
+        <field name="width">1080</field>
+        <field name="height">1080</field>
+        <field name="unit">px</field>
+        <field name="dpi">96</field>
+        <field name="sequence">10</field>
+    </record>
+    <record id="size_instagram_post" model="marketing.design.size">
+        <field name="name">Instagram Post</field>
+        <field name="code">instagram_post</field>
+        <field name="design_type">instagram_post</field>
+        <field name="width">1080</field>
+        <field name="height">1350</field>
+        <field name="unit">px</field>
+        <field name="dpi">96</field>
+        <field name="sequence">20</field>
+    </record>
+    <record id="size_instagram_story" model="marketing.design.size">
+        <field name="name">Instagram Story</field>
+        <field name="code">instagram_story</field>
+        <field name="design_type">instagram_story</field>
+        <field name="width">1080</field>
+        <field name="height">1920</field>
+        <field name="unit">px</field>
+        <field name="dpi">96</field>
+        <field name="sequence">30</field>
+    </record>
+    <record id="size_whatsapp_status" model="marketing.design.size">
+        <field name="name">WhatsApp Status</field>
+        <field name="code">whatsapp_status</field>
+        <field name="design_type">whatsapp_status</field>
+        <field name="width">1080</field>
+        <field name="height">1920</field>
+        <field name="unit">px</field>
+        <field name="dpi">96</field>
+        <field name="sequence">40</field>
+    </record>
+    <record id="size_linkedin_post" model="marketing.design.size">
+        <field name="name">LinkedIn Post</field>
+        <field name="code">linkedin_post</field>
+        <field name="design_type">linkedin_post</field>
+        <field name="width">1200</field>
+        <field name="height">627</field>
+        <field name="unit">px</field>
+        <field name="dpi">96</field>
+        <field name="sequence">50</field>
+    </record>
+    <record id="size_website_banner" model="marketing.design.size">
+        <field name="name">Website Banner</field>
+        <field name="code">website_banner</field>
+        <field name="design_type">website_banner</field>
+        <field name="width">1920</field>
+        <field name="height">600</field>
+        <field name="unit">px</field>
+        <field name="dpi">96</field>
+        <field name="sequence">60</field>
+    </record>
+    <record id="size_facebook_cover" model="marketing.design.size">
+        <field name="name">Facebook Cover</field>
+        <field name="code">facebook_cover</field>
+        <field name="design_type">facebook_cover</field>
+        <field name="width">820</field>
+        <field name="height">360</field>
+        <field name="unit">px</field>
+        <field name="dpi">96</field>
+        <field name="sequence">70</field>
+    </record>
+    <record id="size_presentation" model="marketing.design.size">
+        <field name="name">Presentation</field>
+        <field name="code">presentation</field>
+        <field name="design_type">presentation</field>
+        <field name="width">1920</field>
+        <field name="height">1080</field>
+        <field name="unit">px</field>
+        <field name="dpi">96</field>
+        <field name="sequence">80</field>
+    </record>
+    <record id="size_a4_poster" model="marketing.design.size">
+        <field name="name">A4 Poster</field>
+        <field name="code">a4_poster</field>
+        <field name="design_type">poster</field>
+        <field name="width">210</field>
+        <field name="height">297</field>
+        <field name="unit">mm</field>
+        <field name="dpi">300</field>
+        <field name="sequence">90</field>
+    </record>
+    <record id="size_a3_poster" model="marketing.design.size">
+        <field name="name">A3 Poster</field>
+        <field name="code">a3_poster</field>
+        <field name="design_type">poster</field>
+        <field name="width">297</field>
+        <field name="height">420</field>
+        <field name="unit">mm</field>
+        <field name="dpi">300</field>
+        <field name="sequence">100</field>
+    </record>
+    <record id="size_custom" model="marketing.design.size">
+        <field name="name">Custom</field>
+        <field name="code">custom</field>
+        <field name="design_type">custom</field>
+        <field name="width">1080</field>
+        <field name="height">1080</field>
+        <field name="unit">px</field>
+        <field name="dpi">96</field>
+        <field name="is_custom" eval="True"/>
+        <field name="sequence">110</field>
+    </record>
+</odoo>

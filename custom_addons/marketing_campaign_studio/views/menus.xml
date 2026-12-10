@@ -1,0 +1,78 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="marketing_design_studio.menu_root" model="ir.ui.menu">
+        <field name="name">Marketing Studio</field>
+    </record>
+
+    <menuitem id="menu_graphic" name="Graphic Design" parent="marketing_design_studio.menu_root" sequence="20"
+        groups="marketing_design_studio.group_marketing_user"/>
+    <record id="marketing_design_studio.menu_create" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_graphic"/>
+        <field name="sequence">10</field>
+    </record>
+    <record id="marketing_design_studio.menu_quick" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_graphic"/>
+        <field name="sequence">15</field>
+    </record>
+    <record id="marketing_design_studio.menu_my" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_graphic"/>
+        <field name="sequence">20</field>
+    </record>
+    <record id="marketing_design_studio.menu_all" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_graphic"/>
+        <field name="sequence">30</field>
+    </record>
+    <record id="marketing_design_studio.menu_templates" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_graphic"/>
+        <field name="name">Graphic Templates</field>
+        <field name="sequence">40</field>
+    </record>
+
+    <menuitem id="menu_email" name="Email Campaigns" parent="marketing_design_studio.menu_root" sequence="30"
+        groups="marketing_design_studio.group_marketing_user"/>
+    <menuitem id="menu_email_create" name="Create Communication" parent="menu_email" sequence="10" action="action_builder"/>
+    <menuitem id="menu_email_my" name="My Communications" parent="menu_email" sequence="20" action="action_communication_my"/>
+    <menuitem id="menu_email_all" name="All Communications" parent="menu_email" sequence="30" action="action_communication_all"
+        groups="marketing_design_studio.group_marketing_manager"/>
+    <menuitem id="menu_email_templates" name="Email Templates" parent="menu_email" sequence="40" action="action_campaign_template"
+        groups="marketing_design_studio.group_marketing_manager"/>
+    <menuitem id="menu_email_lists" name="Mailing Lists" parent="menu_email" sequence="50"
+        action="mass_mailing.action_view_mass_mailing_lists" groups="marketing_design_studio.group_marketing_user"/>
+    <menuitem id="menu_email_scheduled" name="Scheduled" parent="menu_email" sequence="60" action="action_communication_scheduled"/>
+    <menuitem id="menu_email_sent" name="Sent" parent="menu_email" sequence="70" action="action_communication_sent"/>
+
+    <menuitem id="menu_shared" name="Shared Resources" parent="marketing_design_studio.menu_root" sequence="50"
+        groups="marketing_design_studio.group_marketing_user"/>
+    <record id="marketing_design_studio.menu_media" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_shared"/>
+    </record>
+    <record id="marketing_design_studio.menu_brand" model="ir.ui.menu">
+        <field name="parent_id" ref="menu_shared"/>
+    </record>
+
+    <menuitem id="menu_approvals_root" name="Approvals" parent="marketing_design_studio.menu_root" sequence="60"
+        groups="marketing_design_studio.group_marketing_manager"/>
+    <record id="marketing_design_studio.menu_approvals" model="ir.ui.menu">
+        <field name="name">Graphic Designs</field>
+        <field name="parent_id" ref="menu_approvals_root"/>
+    </record>
+    <menuitem id="menu_approvals_email" name="Email Communications" parent="menu_approvals_root" sequence="20"
+        action="action_communication_approvals"/>
+
+    <menuitem id="menu_reporting" name="Reporting" parent="marketing_design_studio.menu_root" sequence="70"
+        groups="marketing_design_studio.group_marketing_user"/>
+    <record id="marketing_design_studio.menu_dashboard" model="ir.ui.menu">
+        <field name="name">Design Statistics</field>
+        <field name="parent_id" ref="menu_reporting"/>
+    </record>
+    <menuitem id="menu_reporting_campaign" name="Campaign Performance" parent="menu_reporting" sequence="20"
+        action="action_campaign_dashboard"/>
+
+    <record id="marketing_design_studio.menu_config" model="ir.ui.menu">
+        <field name="sequence">90</field>
+    </record>
+    <menuitem id="menu_config_types" name="Communication Types" parent="marketing_design_studio.menu_config" sequence="30"
+        action="action_communication_type" groups="marketing_design_studio.group_marketing_administrator"/>
+    <menuitem id="menu_config_fields" name="Template Fields" parent="marketing_design_studio.menu_config" sequence="40"
+        action="action_template_fields" groups="marketing_design_studio.group_marketing_administrator"/>
+</odoo>

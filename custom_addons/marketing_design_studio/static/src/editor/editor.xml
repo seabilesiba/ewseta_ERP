@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="marketing_design_studio.Editor">
+        <div class="o_mds_editor" t-att-class="{ 'is-preview': state.preview }">
+            <header class="o_mds_top">
+                <input class="o_mds_name" t-model="state.name" t-on-change="onNameChange"/>
+                <span class="o_mds_status" t-att-class="'is-' + state.saveStatus" t-esc="statusLabel"/>
+                <div class="o_mds_toolset">
+                    <button class="is-primary" title="Save" t-on-click="saveNow"><i class="fa fa-floppy-o"/> Save</button>
+                    <button title="Undo" t-on-click="undo"><i class="fa fa-undo"/> Undo</button>
+                    <button title="Redo" t-on-click="redo"><i class="fa fa-repeat"/> Redo</button>
+                </div>
+                <div class="o_mds_toolset">
+                    <button title="Resize canvas" t-on-click="openResize"><i class="fa fa-arrows-alt"/> Resize</button>
+                    <button title="Preview" t-on-click="togglePreview"><i class="fa fa-eye"/> <t t-esc="state.preview ? 'Edit' : 'Preview'"/></button>
+                    <button title="Download" t-on-click="openExport"><i class="fa fa-download"/> Download</button>
+                </div>
+                <div class="o_mds_toolset">
+                    <button t-if="state.approvalMode !== 'disabled' &amp;&amp; state.design &amp;&amp; state.design.state === 'draft'" title="Submit for approval" t-on-click="submit">Submit</button>
+                    <button t-if="state.canManage &amp;&amp; state.design &amp;&amp; state.design.state === 'pending'" t-on-click="approve">Approve</button>
+                    <button t-if="state.canManage &amp;&amp; state.design &amp;&amp; state.design.state === 'pending'" t-on-click="openReject">Return</button>
+                    <button t-if="state.canManage &amp;&amp; state.design &amp;&amp; state.design.state === 'approved'" t-on-click="publish">Publish</button>
+                    <button t-if="state.canManage" t-on-click="saveTemplate">Save as template</button>
+                    <button t-on-click="openHistory"><i class="fa fa-history"/> History</button>
+                </div>
+                <button class="o_mds_exit" title="Exit editor" t-on-click="exit"><i class="fa fa-sign-out"/> Exit</button>
+            </header>
+            <div t-if="state.error" class="o_mds_banner" t-esc="state.error"/>
+            <div class="o_mds_body">
+                <LeftPanel t-if="state.ready &amp;&amp; !state.preview"
+                    collapsed="state.leftCollapsed"
+                    panel="state.panel"
+                    sections="sections"
+                    templates="state.templates"
+                    media="state.media"
+                    brand="state.brand || false"
+                    canManage="state.canManage"
+                    lockBrand="state.lockBrand"
+                    layers="state.layers"
+                    shapes="shapes"
+                    socials="socials"
+                    onPanel.bind="setPanel"
+                    onAddText.bind="addText"
+                    onAddShape.bind="addShape"
+                    onAddSocial.bind="addSocial"
+                    onApplyTemplate.bind="applyTemplate"
+                    onSearchMedia.bind="searchMedia"
+                    onBrowse.bind="browse"
+                    onAddMedia.bind="addMedia"
+                    onDragMedia.bind="dragMedia"
+                    onBrand.bind="insertBrand"
+                    onBrandColor.bind="insertColor"
+                    onLockBrand.bind="setLockBrand"
+                    onQrText.bind="setQrText"
+                    onAddQr.bind="addQr"
+                    onLayer.bind="layerAction"
+                    onGroup.bind="group"
+                    onUngroup.bind="ungroup"/>
+                <main class="o_mds_stage" t-on-dragover.prevent="" t-on-drop="onDrop">
+                    <div t-if="!state.ready" class="o_mds_loading">Opening the canvas…</div>
+                    <div class="o_mds_canvas_slot" t-ref="slot" t-att-class="{ 'is-transparent': state.transparent }">
+                        <canvas t-ref="canvas"/>
+                    </div>
+                </main>
+                <PropertiesPanel t-if="state.ready &amp;&amp; !state.preview"
+                    collapsed="state.rightCollapsed"
+                    selection="state.selection"
+                    fonts="fonts"
+                    dimensions="dimensionLabel"
+                    gradientStart="state.gradientStart"
+                    gradientEnd="state.gradientEnd"
+                    hex="toHex"
+                    onProperty.bind="setProperty"
+                    onAlign.bind="align"
+                    onBackground.bind="setBackground"
+                    onGradient.bind="setGradient"
+                    onGradientStart.bind="setGradientStart"
+                    onGradientEnd.bind="setGradientEnd"
+                    onTransparent.bind="setTransparent"
+                    onDuplicate.bind="duplicate"
+                    onDelete.bind="removeSelection"
+                    onGroup.bind="group"
+                    onSetBackground.bind="useSelectionAsBackground"/>
+            </div>
+            <footer class="o_mds_bottom">
+                <div class="o_mds_toolset">
+                    <button title="Zoom out" t-on-click="() => this.zoomBy(-0.1)">−</button>
+                    <button title="Zoom in" t-on-click="() => this.zoomBy(0.1)">+</button>
+                    <button title="Fit to screen" t-on-click="fit">Fit</button>
+                </div>
+                <span class="o_mds_meta" t-esc="dimensionLabel"/>
+                <span class="o_mds_meta" t-esc="zoomLabel"/>
+                <label class="form-check o_mds_check">
+                    <input type="checkbox" class="form-check-input" t-att-checked="state.grid" t-on-change="toggleGrid"/> Grid
+                </label>
+                <label class="form-check o_mds_check">
+                    <input type="checkbox" class="form-check-input" t-att-checked="state.snap" t-on-change="toggleSnap"/> Snap
+                </label>
+                <div class="o_mds_toolset o_mds_exit">
+                    <button title="Full screen" t-on-click="toggleFullscreen">Full screen</button>
+                    <button title="Collapse panels" t-on-click="togglePanels">Panels</button>
+                </div>
+            </footer>
+            <input t-ref="file" type="file" accept="image/png,image/jpeg,image/webp,image/svg+xml" class="d-none" t-on-change="onUpload" multiple="multiple"/>
+            <div t-if="state.exportOpen" class="o_mds_modal">
+                <div class="o_mds_dialog">
+                    <h2>Download</h2>
+                    <label>File name</label>
+                    <input class="form-control" t-model="state.exportForm.fileName"/>
+                    <label>Format</label>
+                    <select class="form-select" t-model="state.exportForm.format">
+                        <option value="png">PNG</option>
+                        <option value="jpg">JPG</option>
+                        <option value="pdf">PDF</option>
+                    </select>
+                    <label>Quality</label>
+                    <input type="range" min="40" max="100" t-model.number="state.exportForm.quality"/>
+                    <label>Resolution (DPI)</label>
+                    <input type="number" class="form-control" min="72" max="600" t-model.number="state.exportForm.dpi"/>
+                    <p t-esc="dimensionLabel"/>
+                    <label class="form-check" t-if="state.exportForm.format === 'png'">
+                        <input type="checkbox" class="form-check-input" t-model="state.exportForm.transparent"/> Transparent PNG
+                    </label>
+                    <div class="d-flex gap-2 mt-3">
+                        <button class="btn btn-primary" t-on-click="download" t-att-disabled="state.exporting">Download</button>
+                        <button class="btn btn-light" t-on-click="() => this.state.exportOpen = false">Cancel</button>
+                    </div>
+                </div>
+            </div>
+            <div t-if="state.resizeOpen" class="o_mds_modal">
+                <div class="o_mds_dialog">
+                    <h2>Resize canvas</h2>
+                    <button t-foreach="state.sizes" t-as="size" t-key="size.id" class="btn btn-light w-100 mb-2" t-on-click="() => this.resizeTo(size)" t-esc="size.name + ' · ' + size.width + ' × ' + size.height + ' ' + size.unit"/>
+                    <button class="btn btn-light" t-on-click="() => this.state.resizeOpen = false">Close</button>
+                </div>
+            </div>
+            <div t-if="state.historyOpen" class="o_mds_modal">
+                <div class="o_mds_dialog">
+                    <h2>Version history</h2>
+                    <div t-if="!state.versions.length" class="o_mds_empty">Versions appear after the first save.</div>
+                    <button t-foreach="state.versions" t-as="version" t-key="version.id" class="o_mds_list_item" t-on-click="() => this.restore(version.id)">
+                        <span>
+                            <strong t-esc="'Revision ' + version.revision"/>
+                            <small t-esc="(version.author || '') + ' · ' + (version.date || '')"/>
+                        </span>
+                    </button>
+                    <button class="btn btn-light mt-2" t-on-click="() => this.state.historyOpen = false">Close</button>
+                </div>
+            </div>
+            <div t-if="state.rejectOpen" class="o_mds_modal">
+                <div class="o_mds_dialog">
+                    <h2>Return for corrections</h2>
+                    <textarea class="form-control" rows="4" t-model="state.rejectReason" placeholder="What should change?"/>
+                    <div class="d-flex gap-2 mt-3">
+                        <button class="btn btn-primary" t-on-click="reject">Return design</button>
+                        <button class="btn btn-light" t-on-click="() => this.state.rejectOpen = false">Cancel</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </t>
+</templates>

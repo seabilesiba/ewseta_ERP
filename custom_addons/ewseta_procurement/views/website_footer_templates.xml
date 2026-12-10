@@ -3,9 +3,46 @@
 
     <template id="ewseta_proc_footer" inherit_id="website.layout" name="EWSETA Procurement Footer" priority="99">
         <xpath expr="//div[@id='footer']" position="replace">
-            <div id="footer" class="oe_structure oe_structure_solo ew-proc-footer o_footer_force_style" t-if="not no_footer" t-ignore="true">
+            <div id="footer" t-if="not no_footer" t-ignore="true" t-attf-class="oe_structure oe_structure_solo ew-proc-footer o_footer_force_style #{ew_ceo_office_layout and 'ew-ceo-footer' or ''}">
                 <t t-set="cms_site" t-value="website.proc_cms_site()"/>
-                <t t-set="cms_logo" t-value="website.proc_cms_logo_url()"/>
+                <t t-set="cms_logo" t-value="ew_ceo_office_layout and '/ewseta_procurement/static/src/img/ewseta_logo.png' or website.proc_cms_logo_url()"/>
+                <t t-if="ew_ceo_office_layout">
+                    <t t-set="ceo_footer_landing" t-value="request.env['proc.cms.ceo.landing'].sudo().search([('active', '=', True), ('website_id', '=', website.id)], limit=1) if 'proc.cms.ceo.landing' in request.env else request.env['proc.cms.ceo.landing'].browse()"/>
+                    <section class="ew-proc-footer__main ew-ceo-footer__main">
+                        <div class="container">
+                            <div class="row g-4 g-lg-5">
+                                <div class="col-lg-7">
+                                    <a href="/ceo-office" class="ew-proc-footer__brand d-inline-block mb-3">
+                                        <img t-if="cms_logo"
+                                             t-att-src="cms_logo"
+                                             alt="EW SETA"
+                                             class="ew-proc-footer__logo"
+                                             loading="lazy"/>
+                                        <img t-else=""
+                                             src="/ewseta_procurement/static/src/img/ewseta_logo.jpg"
+                                             alt="EW SETA"
+                                             class="ew-proc-footer__logo"
+                                             loading="lazy"/>
+                                    </a>
+                                    <p class="ew-proc-footer__tagline mb-0">
+                                        <t t-if="ceo_footer_landing and ceo_footer_landing.title" t-esc="ceo_footer_landing.title"/>
+                                        <t t-elif="ceo_footer_landing and ceo_footer_landing.eyebrow" t-esc="ceo_footer_landing.eyebrow"/>
+                                        <t t-else="">CEO Office — Energy &amp; Water Sector Education and Training Authority.</t>
+                                    </p>
+                                </div>
+                                <div class="col-6 col-lg-3">
+                                    <h6 class="ew-proc-footer__heading">Explore</h6>
+                                    <ul class="ew-proc-footer__links list-unstyled mb-0">
+                                        <li><a href="/ceo-office">Home</a></li>
+                                        <li><a href="/contactus?site=ceo">Contact us</a></li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+                    <div class="ew-proc-footer__accent" aria-hidden="true"/>
+                </t>
+                <t t-else="">
                 <t t-set="footer_explore" t-value="website.proc_cms_footer_links('explore')"/>
                 <t t-set="cp" t-value="res_company.partner_id"/>
                 <t t-set="ew_phone" t-value="(cp.phone if cp else False) or res_company.phone"/>
@@ -125,6 +162,7 @@
                     </div>
                 </section>
                 <div class="ew-proc-footer__accent" aria-hidden="true"/>
+                </t>
             </div>
         </xpath>
     </template>
@@ -144,6 +182,26 @@
         <xpath expr="//div[hasclass('o_footer_copyright')]" position="attributes">
             <attribute name="class" add="ew-proc-footer__copyright" separator=" "/>
         </xpath>
+    </template>
+
+    <!-- Remove “Powered by Odoo” from public website footer -->
+    <template id="ew_proc_debrand_brand_promotion_message" inherit_id="web.brand_promotion_message"
+              name="EWSETA Proc Remove Powered By Message" priority="999">
+        <xpath expr="." position="replace">
+            <t name="Brand Promotion Message"/>
+        </xpath>
+    </template>
+
+    <template id="ew_proc_debrand_brand_promotion" inherit_id="web.brand_promotion"
+              name="EWSETA Proc Remove Brand Promotion" priority="999">
+        <xpath expr="." position="replace">
+            <t name="Brand Promotion"/>
+        </xpath>
+    </template>
+
+    <template id="ew_proc_debrand_footer_promo_col" inherit_id="web.frontend_layout"
+              name="EWSETA Proc Footer Promo Column" priority="999">
+        <xpath expr="//t[@t-call='web.brand_promotion']/.." position="replace"/>
     </template>
 
 </odoo>
