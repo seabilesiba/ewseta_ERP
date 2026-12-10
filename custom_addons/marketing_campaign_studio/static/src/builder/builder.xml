@@ -1,0 +1,108 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="marketing_campaign_studio.Builder">
+        <div class="o_mcs_builder" t-att-class="props.className">
+            <header class="o_mcs_bar">
+                <label class="o_mcs_field">
+                    <span>Name</span>
+                    <input class="o_mcs_name" t-model="state.name" placeholder="Untitled communication"/>
+                </label>
+                <label class="o_mcs_field">
+                    <span>Subject</span>
+                    <input class="o_mcs_name" t-model="state.subject" placeholder="Email subject"/>
+                </label>
+                <button class="o_mcs_primary" t-on-click="save" t-att-disabled="state.busy">Save and preview</button>
+                <button class="o_mcs_mailing" t-on-click="editInMailing" t-att-disabled="state.busy">Edit in Email Marketing</button>
+                <span class="o_mcs_state" t-att-class="'is-' + state.state" t-esc="stateLabel()"/>
+                <button class="o_mcs_exit" t-on-click="exit">Exit</button>
+            </header>
+            <p t-if="state.error" class="o_mcs_error" t-esc="state.error"/>
+            <div class="o_mcs_split">
+                <aside>
+                    <div t-if="state.loading" class="o_mcs_loading">Loading templates…</div>
+                    <t t-else="">
+                        <p class="o_mcs_kicker">Email</p>
+                        <label class="o_mcs_label">Type</label>
+                        <select class="form-select" t-model="state.typeId">
+                            <option value="">All types</option>
+                            <option t-foreach="state.types" t-as="item" t-key="item.id" t-att-value="item.id" t-esc="item.name"/>
+                        </select>
+                        <label class="o_mcs_label">Template</label>
+                        <div class="o_mcs_templates">
+                            <button t-foreach="visibleTemplates()" t-as="template" t-key="template.id" type="button" class="o_mcs_template" t-att-class="{ 'is-active': isActive(template) }" t-on-click="() => this.pickTemplate(template.id)">
+                                <strong t-esc="template.name"/>
+                                <small t-esc="template.type_name"/>
+                            </button>
+                        </div>
+                        <div class="o_mcs_design">
+                            <h3>Design</h3>
+                            <label class="o_mcs_label">Header</label>
+                            <input class="form-control" placeholder="Header line" t-att-value="state.look.header_text" t-on-input="(event) => this.setLook('header_text', event)"/>
+                            <label class="o_mcs_label">Heading</label>
+                            <input class="form-control" placeholder="Heading" t-att-value="state.look.heading" t-on-input="(event) => this.setLook('heading', event)"/>
+                            <label class="o_mcs_label">Subheading</label>
+                            <input class="form-control" placeholder="Subheading" t-att-value="state.look.subheading" t-on-input="(event) => this.setLook('subheading', event)"/>
+                            <label class="o_mcs_label">Text</label>
+                            <textarea class="form-control" placeholder="Text under the heading" t-att-value="state.look.body_text" t-on-input="(event) => this.setLook('body_text', event)"/>
+                            <label class="o_mcs_label">Footer</label>
+                            <textarea class="form-control" placeholder="Footer text" t-att-value="state.look.footer_text" t-on-input="(event) => this.setLook('footer_text', event)"/>
+                            <div class="o_mcs_colors">
+                                <label>Header colour<input type="color" t-att-value="state.look.header_color" t-on-input="(event) => this.setLook('header_color', event)" t-on-change="(event) => this.setLook('header_color', event)"/></label>
+                                <label>Header text<input type="color" t-att-value="state.look.header_text_color" t-on-input="(event) => this.setLook('header_text_color', event)" t-on-change="(event) => this.setLook('header_text_color', event)"/></label>
+                                <label>Page background<input type="color" t-att-value="state.look.page_color" t-on-input="(event) => this.setLook('page_color', event)" t-on-change="(event) => this.setLook('page_color', event)"/></label>
+                                <label>Card background<input type="color" t-att-value="state.look.card_color" t-on-input="(event) => this.setLook('card_color', event)" t-on-change="(event) => this.setLook('card_color', event)"/></label>
+                                <label>Text colour<input type="color" t-att-value="state.look.text_color" t-on-input="(event) => this.setLook('text_color', event)" t-on-change="(event) => this.setLook('text_color', event)"/></label>
+                                <label>Footer colour<input type="color" t-att-value="state.look.footer_color" t-on-input="(event) => this.setLook('footer_color', event)" t-on-change="(event) => this.setLook('footer_color', event)"/></label>
+                                <label>Footer text<input type="color" t-att-value="state.look.footer_text_color" t-on-input="(event) => this.setLook('footer_text_color', event)" t-on-change="(event) => this.setLook('footer_text_color', event)"/></label>
+                            </div>
+                            <label class="o_mcs_label">Logo</label>
+                            <div class="o_mcs_upload">
+                                <input type="file" accept="image/*" t-on-change="(event) => this.uploadLook('logo_id', event)"/>
+                                <button type="button" t-if="state.look.logo_id" t-on-click="() => this.clearLook('logo_id')">Remove logo</button>
+                            </div>
+                            <label class="o_mcs_label">Background image</label>
+                            <div class="o_mcs_upload">
+                                <input type="file" accept="image/*" t-on-change="(event) => this.uploadLook('background_id', event)"/>
+                                <button type="button" t-if="state.look.background_id" t-on-click="() => this.clearLook('background_id')">Remove image</button>
+                            </div>
+                        </div>
+                        <label class="o_mcs_label">Preview text</label>
+                        <input class="form-control" t-model="state.previewText" t-on-input="schedulePreview" placeholder="The line people see before they open the email"/>
+                        <t t-foreach="state.fields" t-as="field" t-key="field.id">
+                            <label class="o_mcs_label" t-esc="field.name"/>
+                            <textarea t-if="field.field_type === 'textarea' || field.field_type === 'html'" class="form-control" t-att-value="state.values[field.technical_name]" t-on-input="(event) => this.setValue(field.technical_name, event.target.value)"/>
+                            <input t-else="" class="form-control" t-att-value="state.values[field.technical_name]" t-on-input="(event) => this.setValue(field.technical_name, event.target.value)"/>
+                        </t>
+                        <div class="o_mcs_sections">
+                            <h3>Articles</h3>
+                            <div t-foreach="state.sections" t-as="section" t-key="section_index" class="o_mcs_section">
+                                <input class="form-control" placeholder="Title" t-model="section.title"/>
+                                <textarea class="form-control" placeholder="Text" t-model="section.text"/>
+                                <input class="form-control" placeholder="Link" t-model="section.link_url"/>
+                                <div class="o_mcs_section_actions">
+                                    <button type="button" t-on-click="() => this.moveSection(section_index, -1)">Up</button>
+                                    <button type="button" t-on-click="() => this.moveSection(section_index, 1)">Down</button>
+                                    <button type="button" class="is-danger" t-on-click="() => this.removeSection(section_index)">Remove</button>
+                                </div>
+                            </div>
+                            <button type="button" class="o_mcs_add" t-on-click="addSection">Add article</button>
+                        </div>
+                    </t>
+                </aside>
+                <main>
+                    <div class="o_mcs_preview_switch">
+                        <button type="button" t-att-class="{ 'is-active': state.preview === 'desktop' }" t-on-click="() => { this.state.preview = 'desktop'; }">Desktop</button>
+                        <button type="button" t-att-class="{ 'is-active': state.preview === 'mobile' }" t-on-click="() => { this.state.preview = 'mobile'; }">Mobile</button>
+                    </div>
+                    <div class="o_mcs_stage">
+                        <div t-if="!state.html" class="o_mcs_stage_empty">
+                            <p t-if="state.templateId">Building the preview…</p>
+                            <p t-else="">Choose a template to see the email here.</p>
+                        </div>
+                        <iframe t-else="" t-key="state.previewVersion" class="o_mcs_frame" t-att-class="{ 'is-mobile': state.preview === 'mobile' }" sandbox="allow-same-origin" t-att-srcdoc="state.html"/>
+                    </div>
+                </main>
+            </div>
+        </div>
+    </t>
+</templates>

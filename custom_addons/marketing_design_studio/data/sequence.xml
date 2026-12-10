@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="seq_marketing_design" model="ir.sequence">
+        <field name="name">Marketing Design</field>
+        <field name="code">marketing.design</field>
+        <field name="prefix">MDS/%(year)s/</field>
+        <field name="padding">4</field>
+        <field name="company_id" eval="False"/>
+    </record>
+</odoo>

@@ -452,3 +452,78 @@
 .proc-cms-footer-list.o_list_view thead {
     background: #faf6f1;
 }
+
+/* —— CEO Office CMS —— */
+.proc-cms-ceo-landing-form .o_form_sheet {
+    background: linear-gradient(180deg, #f3fbfe 0%, #ffffff 160px);
+    border-top-color: #00aeef;
+}
+
+.proc-cms-ceo-section-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+@media (max-width: 992px) {
+    .proc-cms-ceo-section-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+.proc-cms-ceo-section-tile__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.75rem;
+    margin: 0;
+    font-weight: 600;
+    font-size: 0.875rem;
+    color: #3d4f56;
+}
+
+.proc-cms-ceo-section-tile--hero {
+    border-top: 3px solid #f29100;
+}
+
+.proc-cms-ceo-section-tile--surveys {
+    border-top: 3px solid #00aeef;
+}
+
+.proc-cms-ceo-section-tile--rcgl {
+    border-top: 3px solid #8cc63f;
+}
+
+.proc-cms-ceo-notebook > .o_notebook_headers .nav-tabs {
+    border-bottom: 2px solid var(--proc-cms-border);
+}
+
+.proc-cms-ceo-notebook .nav-link.active {
+    color: #0077a8;
+    border-bottom-color: #00aeef;
+}
+
+.proc-cms-ceo-landing-list.o_list_view .o_list_table,
+.proc-cms-ceo-survey-list.o_list_view .o_list_table,
+.proc-cms-ceo-pillar-list.o_list_view .o_list_table {
+    border: 1px solid var(--proc-cms-border);
+    border-radius: 8px;
+}
+
+.proc-cms-ceo-landing-list.o_list_view thead,
+.proc-cms-ceo-survey-list.o_list_view thead,
+.proc-cms-ceo-pillar-list.o_list_view thead {
+    background: linear-gradient(180deg, #f3fbfe 0%, #faf6f1 100%);
+}
+
+.proc-cms-ceo-survey-form__sequence .o_field_widget,
+.proc-cms-ceo-pillar-form__sequence .o_field_widget {
+    font-weight: 700;
+    font-size: 1.1rem;
+    color: #0077a8;
+}
+
+.proc-cms-ceo-landing-form__status .proc-cms-chip i {
+    color: #00aeef;
+}

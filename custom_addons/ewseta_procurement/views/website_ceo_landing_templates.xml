@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="ceo_office_landing_content" name="CEO Office landing">
+        <t t-set="ceo_cms_ready" t-value="'proc.cms.ceo.landing' in request.env"/>
+        <t t-set="ceo_website_id" t-value="request.website.id"/>
+
+        <t t-if="not ceo_cms_ready">
+            <section class="ew-landing__section">
+                <div class="container">
+                    <div class="alert alert-warning mb-0" role="alert">
+                        CEO Office content is not available yet. Ask an administrator to upgrade
+                        <strong>Procurement Website CMS (proc_cms)</strong> on this database and restart Odoo.
+                    </div>
+                </div>
+            </section>
+        </t>
+        <t t-else="">
+        <t t-set="landing" t-value="request.env['proc.cms.ceo.landing'].sudo().search([('active', '=', True), ('website_id', '=', ceo_website_id)], limit=1)"/>
+        <t t-set="survey_links" t-value="request.env['proc.cms.ceo.survey.link'].sudo().search([('active', '=', True), ('website_id', '=', ceo_website_id)], order='sequence')"/>
+        <t t-set="pillars" t-value="request.env['proc.cms.ceo.pillar'].sudo().search([('active', '=', True), ('website_id', '=', ceo_website_id)], order='sequence')"/>
+
+        <section class="ew-ceo-hero" t-if="not landing or landing.proc_cms_section_shown('hero_section_active')">
+            <div class="ew-ceo-hero__bubbles" aria-hidden="true">
+                <span class="ew-ceo-bubble ew-ceo-bubble--1 ew-ceo-bubble--water">
+                    <span class="ew-ceo-bubble__formula">H<sub>2</sub>O</span>
+                </span>
+                <span class="ew-ceo-bubble ew-ceo-bubble--2 ew-ceo-bubble--hydrogen">
+                    <span class="ew-ceo-bubble__formula">H<sub>2</sub></span>
+                </span>
+                <span class="ew-ceo-bubble ew-ceo-bubble--3 ew-ceo-bubble--oxygen">
+                    <span class="ew-ceo-bubble__formula">O<sub>2</sub></span>
+                </span>
+                <span class="ew-ceo-bubble ew-ceo-bubble--4 ew-ceo-bubble--methane">
+                    <span class="ew-ceo-bubble__formula">CH<sub>4</sub></span>
+                </span>
+                <span class="ew-ceo-bubble ew-ceo-bubble--5 ew-ceo-bubble--water">
+                    <span class="ew-ceo-bubble__formula">H<sub>2</sub>O</span>
+                </span>
+                <span class="ew-ceo-bubble ew-ceo-bubble--6 ew-ceo-bubble--energy">
+                    <span class="ew-ceo-bubble__formula">CO<sub>2</sub></span>
+                </span>
+                <span class="ew-ceo-bubble ew-ceo-bubble--7 ew-ceo-bubble--hydrogen">
+                    <span class="ew-ceo-bubble__formula">H<sub>2</sub></span>
+                </span>
+                <span class="ew-ceo-bubble ew-ceo-bubble--8 ew-ceo-bubble--oxygen">
+                    <span class="ew-ceo-bubble__formula">O<sub>2</sub></span>
+                </span>
+            </div>
+            <div class="container ew-ceo-hero__inner">
+                <div class="row align-items-center g-4 g-lg-5">
+                    <div class="col-lg-7 ew-ceo-hero__content">
+                        <t t-if="landing">
+                            <span class="ew-landing__eyebrow ew-ceo-hero__eyebrow" t-if="landing.eyebrow" t-out="landing.eyebrow"/>
+                            <h1 class="ew-landing__hero-title ew-ceo-hero__title" t-out="landing.title"/>
+                            <div class="ew-landing__hero-lead ew-ceo-hero__lead" t-if="landing.body" t-out="landing.body"/>
+                            <a t-if="landing.cta_label"
+                               t-att-href="landing.cta_url or '#'"
+                               class="btn btn-primary ew-ceo-hero__cta"
+                               t-out="landing.cta_label"/>
+                        </t>
+                        <t t-else="">
+                            <span class="ew-landing__eyebrow">CEO Office</span>
+                            <h1 class="ew-landing__hero-title">Executive Office</h1>
+                            <div class="ew-landing__hero-lead">
+                                <p>Welcome to the CEO Office portal.</p>
+                            </div>
+                        </t>
+                    </div>
+                    <div class="col-lg-5 ew-ceo-hero__visual">
+                        <div class="ew-ceo-hero__image-wrap">
+                            <img t-att-src="landing.hero_web_url if landing else '/ewseta_procurement/static/src/img/landing_hero.jpg'"
+                                 alt=""
+                                 class="ew-ceo-hero__image img-fluid rounded-4"
+                                 loading="eager"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="ew-landing__section ew-ceo-surveys" t-if="not landing or landing.proc_cms_section_shown('surveys_section_active')">
+            <div class="container">
+                <div class="ew-landing__section-head ew-landing-reveal text-center mx-auto">
+                    <span class="ew-landing__eyebrow" t-out="landing.surveys_eyebrow if landing else 'Assessments'"/>
+                    <h2 class="ew-landing__section-title" t-out="landing.surveys_title if landing else 'Surveys'"/>
+                    <p class="ew-landing__section-lead" t-if="landing and landing.surveys_lead" t-out="landing.surveys_lead"/>
+                </div>
+                <div class="row g-4 justify-content-center" t-if="survey_links">
+                    <t t-foreach="survey_links" t-as="link">
+                        <div class="col-lg-4 col-md-6">
+                            <div class="ew-landing__process-card h-100 ew-ceo-survey-card">
+                                <div class="ew-ceo-card-icon ew-ceo-card-icon--orange">
+                                    <i class="fa fa-list-alt" aria-hidden="true"/>
+                                </div>
+                                <h3 class="ew-landing__process-title" t-out="link.name"/>
+                                <div class="ew-landing__process-desc" t-if="link.description" t-out="link.description"/>
+                                <a t-att-href="link.survey_start_url or '#'" class="ew-landing__btn ew-landing__btn--ghost mt-2">
+                                    <t t-out="link.link_label or 'Open survey'"/> <i class="fa fa-arrow-right"/>
+                                </a>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+                <p class="text-center text-muted mb-0" t-if="not survey_links">
+                    No survey links are published yet.
+                </p>
+            </div>
+        </section>
+
+        <section class="ew-landing__section ew-landing__section--alt ew-ceo-rcgl"
+                 t-if="not landing or landing.proc_cms_section_shown('rcgl_section_active')">
+            <div class="container">
+                <div class="ew-landing__section-head ew-landing-reveal text-center mx-auto">
+                    <span class="ew-landing__eyebrow" t-out="landing.rcgl_eyebrow if landing else 'Governance'"/>
+                    <h2 class="ew-landing__section-title" t-out="landing.rcgl_title if landing else 'Risk, Compliance, Governance &amp; Legal'"/>
+                    <p class="ew-landing__section-lead" t-if="landing and landing.rcgl_lead" t-out="landing.rcgl_lead"/>
+                </div>
+                <div class="row g-4 ew-ceo-rcgl__grid" t-if="pillars">
+                    <t t-foreach="pillars" t-as="pillar">
+                        <div t-attf-class="col-lg-3 col-md-6 ew-ceo-card-reveal ew-ceo-card-reveal--#{pillar_index &lt; 2 and 'left' or 'right'}"
+                             t-att-data-delay="pillar_index">
+                            <div class="ew-landing__process-card h-100 ew-ceo-rcgl-card">
+                                <div t-attf-class="ew-ceo-card-icon ew-ceo-card-icon--#{pillar.icon_color}">
+                                    <i t-attf-class="fa #{pillar.icon}" aria-hidden="true"/>
+                                </div>
+                                <h3 class="ew-landing__process-title" t-out="pillar.title"/>
+                                <div class="ew-landing__process-desc" t-if="pillar.description" t-out="pillar.description"/>
+                                <a t-if="pillar.link_label" t-att-href="pillar.link_url or '#'" class="ew-landing__btn ew-landing__btn--ghost mt-2">
+                                    <t t-out="pillar.link_label"/> <i class="fa fa-arrow-right"/>
+                                </a>
+                            </div>
+                        </div>
+                    </t>
+                </div>
+            </div>
+        </section>
+        </t>
+    </template>
+
+    <template id="ceo_office_landing_page" name="CEO Office (public)">
+        <t t-call="website.layout">
+            <t t-set="additional_title">CEO Office</t>
+            <div id="wrap" class="oe_structure ew-landing ew-ceo-landing">
+                <t t-call="ewseta_procurement.ceo_office_landing_content"/>
+            </div>
+        </t>
+    </template>
+
+</odoo>

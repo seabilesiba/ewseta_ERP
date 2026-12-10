@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="ewseta_survey_test_banner" inherit_id="survey.survey_button_form_view">
+        <xpath expr="//div[hasclass('alert-info')]" position="attributes">
+            <attribute name="class" add="ew-survey-test-banner" separator=" "/>
+        </xpath>
+    </template>
+
+    <template id="ewseta_survey_page_print" inherit_id="survey.survey_page_print">
+        <xpath expr="//div[hasclass('wrap')]" position="attributes">
+            <attribute name="class" add="ew-survey-wrap ew-survey-print-wrap" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_survey_print')]" position="attributes">
+            <attribute name="class" add="ew-survey-sheet ew-survey-print o_container_small" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_survey_print')]/div[hasclass('pt-5')]" position="replace">
+            <div class="ew-survey-print-letterhead d-none d-print-block">
+                <img src="/ewseta_survey/static/src/img/ewseta_logo.png"
+                     alt="EWSETA"
+                     class="ew-survey-print-letterhead__logo"/>
+                <div class="ew-survey-print-letterhead__meta">
+                    <p class="ew-survey-print-letterhead__tag">Confidential assessment</p>
+                    <p class="ew-survey-print-letterhead__sub">Official response record</p>
+                </div>
+            </div>
+            <header class="ew-survey-print-hero">
+                <div class="ew-survey-print-hero__top">
+                    <p class="ew-survey-kicker mb-0">Energy &amp; Water SETA</p>
+                    <span t-if="review" class="ew-survey-print-badge d-print-none">Completed submission</span>
+                </div>
+                <h1 class="ew-survey-print-title mb-0">
+                    <span t-field="survey.title" class="text-break"/>
+                </h1>
+                <t t-if="survey.description">
+                    <div t-field="survey.description"
+                         class="oe_no_empty text-break ew-survey-print-lead mt-2"/>
+                </t>
+                <p class="ew-survey-print-hint d-print-none">
+                    <span class="ew-survey-print-hint__swatch" aria-hidden="true"/>
+                    Selected answers are highlighted in orange below.
+                </p>
+                <div class="ew-survey-print-toolbar d-print-none">
+                    <t t-if="review" t-call="survey.survey_button_retake"/>
+                    <button type="button"
+                            title="Print Results"
+                            class="btn ew-survey-cta o_survey_user_results_print">
+                        <i class="fa fa-print me-2" role="img" aria-label="Print"/>
+                        Print / Save PDF
+                    </button>
+                </div>
+            </header>
+        </xpath>
+        <xpath expr="//div[hasclass('o_page_header')]" position="attributes">
+            <attribute name="class" add="ew-survey-print-section" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('js_question-wrapper')]" position="attributes">
+            <attribute name="class" add="ew-survey-print-question" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_survey_print')]//fieldset" position="after">
+            <footer class="ew-survey-print-footer">
+                <div class="ew-survey-print-footer__stripe" aria-hidden="true"/>
+                <p class="ew-survey-print-footer__text mb-0">
+                    EWSETA — Energy &amp; Water Sector Education and Training Authority
+                </p>
+            </footer>
+        </xpath>
+    </template>
+</odoo>

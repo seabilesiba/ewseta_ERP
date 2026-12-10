@@ -77,7 +77,9 @@ class ProcCmsSeed(models.AbstractModel):
         Nav = self.env["proc.cms.nav.item"].sudo()
         for website in self.env["website"].sudo().search([]):
             self._apply_nav_layout(website)
+            self._ensure_ceo_nav_item(website)
             self._ensure_eol_nav_item(website)
+            self._ensure_footer_ceo_link(website)
             self._ensure_footer_eol_link(website)
         Nav.search(
             [
@@ -89,14 +91,14 @@ class ProcCmsSeed(models.AbstractModel):
 
     @api.model
     def _apply_nav_layout(self, website):
-        from .proc_cms_nav_item import EOL_NAV_URL
+        from .proc_cms_nav_item import CEO_NAV_URL, EOL_NAV_URL
 
         Nav = self.env["proc.cms.nav.item"].sudo()
         Nav.search(
             [
                 ("website_id", "=", website.id),
                 ("is_cta", "=", False),
-                ("url", "!=", EOL_NAV_URL),
+                ("url", "not in", (EOL_NAV_URL, CEO_NAV_URL)),
             ]
         ).unlink()
         Nav.search(
@@ -164,6 +166,67 @@ class ProcCmsSeed(models.AbstractModel):
                 "active": True,
             }
         )
+
+    @api.model
+    def _ensure_ceo_nav_item(self, website):
+        """Default CMS navbar row for CEO Office landing (toggle via Website CMS → Navbar)."""
+        from .proc_cms_nav_item import CEO_NAV_NAME, CEO_NAV_URL
+
+        Nav = self.env["proc.cms.nav.item"].sudo()
+        ceo = Nav.search(
+            [
+                ("website_id", "=", website.id),
+                ("url", "=", CEO_NAV_URL),
+                ("is_cta", "=", False),
+            ],
+            limit=1,
+        )
+        if ceo:
+            ceo.write({"name": CEO_NAV_NAME, "sequence": 15, "active": True})
+            return
+        Nav.create(
+            {
+                "website_id": website.id,
+                "name": CEO_NAV_NAME,
+                "url": CEO_NAV_URL,
+                "sequence": 15,
+                "is_cta": False,
+                "active": True,
+            }
+        )
+
+    @api.model
+    def _ensure_footer_ceo_link(self, website):
+        from .proc_cms_nav_item import CEO_NAV_NAME, CEO_NAV_URL
+
+        Link = self.env["proc.cms.footer.link"].sudo()
+        existing = Link.search(
+            [
+                ("website_id", "=", website.id),
+                ("url", "=", CEO_NAV_URL),
+            ],
+            limit=1,
+        )
+        if existing:
+            existing.write({"label": CEO_NAV_NAME, "active": True})
+            return
+        Link.create(
+            {
+                "website_id": website.id,
+                "column_key": "explore",
+                "label": CEO_NAV_NAME,
+                "url": CEO_NAV_URL,
+                "sequence": 2,
+                "active": True,
+            }
+        )
+
+    @api.model
+    def ensure_ceo_nav_all_websites(self):
+        for website in self.env["website"].sudo().search([]):
+            self._ensure_ceo_nav_item(website)
+            self._ensure_footer_ceo_link(website)
+        self.env["proc.cms.nav.item"].sync_all_menus()
 
     @api.model
     def _ensure_footer_eol_link(self, website):
@@ -241,6 +304,10 @@ class ProcCmsSeed(models.AbstractModel):
         )
 
         self._apply_nav_layout(website)
+        self._ensure_ceo_nav_item(website)
+        self._ensure_eol_nav_item(website)
+        self._ensure_footer_ceo_link(website)
+        self._ensure_footer_eol_link(website)
 
         buttons = [
             {
@@ -504,10 +571,11 @@ class ProcCmsSeed(models.AbstractModel):
 
         footer_links = [
             ("explore", "Explore", "Home", "/", 1),
-            ("explore", None, "Procurements", "/application/rfqs", 2),
-            ("explore", None, "EOL asset purchase", "/employee/eol-assets/request", 3),
-            ("explore", None, "RFQ policy", "/application/rfq-policy", 4),
-            ("explore", None, "Contact us", "/contactus", 5),
+            ("explore", None, "CEO Office", "/ceo-office", 2),
+            ("explore", None, "Procurements", "/application/rfqs", 3),
+            ("explore", None, "EOL asset purchase", "/employee/eol-assets/request", 4),
+            ("explore", None, "RFQ policy", "/application/rfq-policy", 5),
+            ("explore", None, "Contact us", "/contactus", 6),
         ]
         for column_key, column_title, label, url, sequence in footer_links:
             vals = {
@@ -536,8 +604,117 @@ class ProcCmsSeed(models.AbstractModel):
         _logger.info("Proc CMS: seeded content for website %s", website.name)
 
     @api.model
+    def seed_ceo_office(self, website):
+        Landing = self.env["proc.cms.ceo.landing"].sudo()
+        if not Landing.search_count([("website_id", "=", website.id)]):
+            Landing.create(
+                {
+                    "name": "CEO Office Landing",
+                    "website_id": website.id,
+                    "active": True,
+                    "eyebrow": "CEO Office",
+                    "title": "Executive Office",
+                    "body": (
+                        "<p>Welcome to the CEO Office portal. Complete board and "
+                        "committee assessments and access risk, compliance, "
+                        "governance and legal resources.</p>"
+                    ),
+                    "hero_image_url": _ASSET_PREFIX + "landing_hero.jpg",
+                    "surveys_eyebrow": "Assessments",
+                    "surveys_title": "Surveys",
+                    "surveys_lead": (
+                        "Board performance self-evaluations, audit and risk "
+                        "committee assessments, and related surveys."
+                    ),
+                    "rcgl_eyebrow": "Governance",
+                    "rcgl_title": "Risk, Compliance, Governance & Legal",
+                    "rcgl_lead": (
+                        "Quick access to risk management, compliance, corporate "
+                        "governance and legal affairs."
+                    ),
+                }
+            )
+
+        Pillar = self.env["proc.cms.ceo.pillar"].sudo()
+        if not Pillar.search_count([("website_id", "=", website.id)]):
+            Pillar.create(
+                [
+                    {
+                        "name": "Risk",
+                        "pillar_type": "risk",
+                        "sequence": 10,
+                        "title": "Risk Management",
+                        "description": (
+                            "<p>Enterprise risk registers, committee reporting "
+                            "and mitigation tracking.</p>"
+                        ),
+                        "icon": "fa-exclamation-triangle",
+                        "icon_color": "orange",
+                        "link_label": "View resources",
+                        "link_url": "#",
+                        "active": True,
+                        "website_id": website.id,
+                    },
+                    {
+                        "name": "Compliance",
+                        "pillar_type": "compliance",
+                        "sequence": 20,
+                        "title": "Compliance",
+                        "description": (
+                            "<p>Regulatory compliance, policies and assurance "
+                            "activities.</p>"
+                        ),
+                        "icon": "fa-check-circle",
+                        "icon_color": "blue",
+                        "link_label": "View resources",
+                        "link_url": "#",
+                        "active": True,
+                        "website_id": website.id,
+                    },
+                    {
+                        "name": "Governance",
+                        "pillar_type": "governance",
+                        "sequence": 30,
+                        "title": "Governance",
+                        "description": (
+                            "<p>Board governance, charters and performance "
+                            "oversight.</p>"
+                        ),
+                        "icon": "fa-institution",
+                        "icon_color": "green",
+                        "link_label": "View resources",
+                        "link_url": "#",
+                        "active": True,
+                        "website_id": website.id,
+                    },
+                    {
+                        "name": "Legal",
+                        "pillar_type": "legal",
+                        "sequence": 40,
+                        "title": "Legal",
+                        "description": (
+                            "<p>Legal affairs, contracts and legislative "
+                            "matters.</p>"
+                        ),
+                        "icon": "fa-gavel",
+                        "icon_color": "orange",
+                        "link_label": "View resources",
+                        "link_url": "#",
+                        "active": True,
+                        "website_id": website.id,
+                    },
+                ]
+            )
+
+    @api.model
+    def seed_ceo_office_all_websites(self):
+        for website in self.env["website"].sudo().search([]):
+            self.seed_ceo_office(website)
+
+    @api.model
     def seed_all_websites(self):
         for website in self.env["website"].sudo().search([]):
             self.seed_website(website)
+            self.seed_ceo_office(website)
         for site in self.env["proc.cms.site"].sudo().search([]):
             site._link_website_content()

@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <template id="ceo_office_layout_flag" inherit_id="website.layout" name="CEO Office layout flag" priority="15">
+        <xpath expr="//div[@id='wrapwrap']" position="before">
+            <t t-set="ew_ceo_office_layout" t-value="website.proc_ceo_office_layout_active()"/>
+        </xpath>
+        <xpath expr="//div[@id='wrapwrap']" position="attributes">
+            <attribute name="t-attf-class" add="#{ew_ceo_office_layout and 'ew-ceo-site' or ''}" separator=" "/>
+        </xpath>
+    </template>
+
+    <template id="ceo_office_nav_menu_desktop" inherit_id="website.template_header_default" name="CEO Office desktop nav" priority="45">
+        <xpath expr="//t[@t-foreach='website.menu_id.child_id']" position="replace">
+            <t t-if="ew_ceo_office_layout">
+                <li class="nav-item ew-ceo-nav-item">
+                    <a href="/ceo-office" class="nav-link ew-ceo-nav-link">Home</a>
+                </li>
+                <li class="nav-item ew-ceo-nav-item">
+                    <a href="/contactus?site=ceo" class="nav-link ew-ceo-nav-link">Contact us</a>
+                </li>
+            </t>
+            <t t-else="" t-foreach="website.menu_id.child_id" t-as="submenu">
+                <t t-call="website.submenu"
+                    item_class.f="nav-item"
+                    link_class.f="nav-link"/>
+            </t>
+        </xpath>
+        <xpath expr="//div[@id='o_main_nav']//t[@t-call='portal.placeholder_user_sign_in']" position="replace">
+            <t t-if="ew_ceo_office_layout">
+                <t t-call="portal.placeholder_user_sign_in" _link_class.f="btn btn-primary ew-ceo-login-btn px-3"/>
+            </t>
+            <t t-else="">
+                <t t-call="portal.placeholder_user_sign_in" _link_class.f="_additional_btn_color or 'o_nav_link_btn nav-link border px-3'"/>
+            </t>
+        </xpath>
+        <xpath expr="//div[@id='o_main_nav']//t[@t-call='website.placeholder_header_text_element']" position="attributes">
+            <attribute name="t-if">not ew_ceo_office_layout</attribute>
+        </xpath>
+    </template>
+
+    <template id="ceo_office_nav_menu_mobile" inherit_id="website.template_header_mobile" name="CEO Office mobile nav" priority="45">
+        <xpath expr="//t[@t-call='website.navbar_nav']//t[@t-foreach='website.menu_id.child_id']" position="replace">
+            <t t-if="ew_ceo_office_layout">
+                <li class="nav-item border-top ew-ceo-nav-item">
+                    <a href="/ceo-office" class="nav-link p-3 text-wrap ew-ceo-nav-link">Home</a>
+                </li>
+                <li class="nav-item border-top border-bottom ew-ceo-nav-item">
+                    <a href="/contactus?site=ceo" class="nav-link p-3 text-wrap ew-ceo-nav-link">Contact us</a>
+                </li>
+            </t>
+            <t t-else="" t-foreach="website.menu_id.child_id" t-as="submenu">
+                <t t-call="website.submenu"
+                    item_class.f="nav-item border-top #{submenu_last and 'border-bottom'}"
+                    link_class.f="nav-link p-3 text-wrap"
+                    dropdown_toggler_classes.f="d-flex justify-content-between align-items-center"
+                    dropdown_menu_classes.f="position-relative rounded-0 o_dropdown_without_offset"/>
+            </t>
+        </xpath>
+        <xpath expr="//div[hasclass('offcanvas-body')]//t[@t-call='portal.placeholder_user_sign_in']" position="replace">
+            <t t-if="ew_ceo_office_layout">
+                <t t-call="portal.placeholder_user_sign_in" _link_class.f="btn btn-primary ew-ceo-login-btn w-100 border text-center"/>
+            </t>
+            <t t-else="">
+                <t t-call="portal.placeholder_user_sign_in" _link_class.f="{{_additional_btn_color or 'nav-link o_nav_link_btn'}} w-100 border text-center"/>
+            </t>
+        </xpath>
+    </template>
+
+    <template id="ceo_office_user_sign_in" inherit_id="portal.user_sign_in" name="CEO Office Login label" priority="70">
+        <xpath expr="//a[contains(@t-attf-href, '/web/login')]" position="replace">
+            <a t-if="ew_ceo_office_layout"
+               t-attf-href="/web/login?redirect={{request.httprequest.path}}"
+               t-attf-class="#{_link_class}">Login</a>
+            <a t-else=""
+               t-attf-href="/web/login"
+               t-attf-class="#{_link_class}">Sign in<span t-if="request.session.get('profile_session')" class="text-danger fa fa-circle"/></a>
+        </xpath>
+    </template>
+
+</odoo>

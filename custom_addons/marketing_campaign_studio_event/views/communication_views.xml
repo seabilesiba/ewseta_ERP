@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_communication_event_form" model="ir.ui.view">
+        <field name="name">marketing.communication.event.form</field>
+        <field name="model">marketing.communication</field>
+        <field name="inherit_id" ref="marketing_campaign_studio.view_communication_form"/>
+        <field name="arch" type="xml">
+            <field name="design_id" position="after">
+                <field name="event_id"/>
+                <button name="action_fill_from_event" type="object" string="Fill from event" invisible="not event_id"/>
+            </field>
+        </field>
+    </record>
+</odoo>

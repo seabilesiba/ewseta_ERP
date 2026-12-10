@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="ewseta_survey_page_statistics" inherit_id="survey.survey_page_statistics">
+        <xpath expr="//div[hasclass('o_survey_result')]" position="replace">
+            <div class="ew-survey-results-outer container-fluid px-2 px-md-3 pb-5">
+                <div class="row justify-content-center">
+                    <div class="col-12 col-xl-10">
+                        <div class="o_survey_result ew-survey-results ew-survey-sheet ew-survey-results-card">
+                            <t t-call="survey.survey_page_statistics_header"/>
+                            <t t-call="survey.survey_page_statistics_inner"/>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </xpath>
+    </template>
+
+    <template id="ewseta_survey_page_statistics_header" inherit_id="survey.survey_page_statistics_header">
+        <xpath expr="//div[hasclass('o_survey_statistics_header')]" position="replace">
+            <header class="o_survey_statistics_header ew-survey-results-hero">
+                <p class="ew-survey-kicker">Energy &amp; Water SETA</p>
+                <div class="ew-survey-results-hero__row">
+                    <div class="ew-survey-results-hero__copy">
+                        <span class="ew-survey-results-badge d-print-none">Survey results</span>
+                        <h1 class="ew-survey-results-title" t-field="survey.title"/>
+                    </div>
+                    <button type="button"
+                            class="btn ew-survey-cta d-print-none o_survey_results_print ew-survey-results-print"
+                            aria-label="Print"
+                            title="Print">
+                        <i class="fa fa-print me-2" role="img"/>
+                        Print
+                    </button>
+                </div>
+                <div class="ew-survey-results-toolbar d-print-none">
+                    <div t-if="question_and_page_data" class="o_survey_results_topbar ew-survey-results-filters">
+                        <t t-call="survey.survey_results_filters"/>
+                    </div>
+                    <p t-else="" class="ew-survey-results-empty-lead mb-0">
+                        No responses match your filters yet. Try <strong>All surveys</strong> or wait for submissions.
+                    </p>
+                </div>
+            </header>
+        </xpath>
+    </template>
+
+    <template id="ewseta_survey_page_statistics_section" inherit_id="survey.survey_page_statistics_inner">
+        <xpath expr="//div[hasclass('o_survey_question_page')]" position="attributes">
+            <attribute name="class" add="ew-survey-results-section" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_survey_question_page')]/h3" position="replace">
+            <h2 class="ew-survey-results-section__title">
+                <span t-field="question.title"/>
+            </h2>
+        </xpath>
+        <xpath expr="//div[hasclass('o_survey_question_page')]/hr" position="replace"/>
+        <xpath expr="//div[hasclass('o_survey_results_question_wrapper')]" position="attributes">
+            <attribute name="class" add="ew-survey-results-question-card" separator=" "/>
+        </xpath>
+    </template>
+</odoo>

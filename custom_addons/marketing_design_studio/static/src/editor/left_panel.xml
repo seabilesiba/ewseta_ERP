@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="marketing_design_studio.LeftPanel">
+        <aside class="o_mds_left" t-att-class="{ 'is-collapsed': props.collapsed }">
+            <nav class="o_mds_rail">
+                <button t-foreach="props.sections" t-as="section" t-key="section.id" t-att-title="section.label" t-att-class="{ 'is-active': props.panel === section.id }" t-on-click="() => props.onPanel(section.id)">
+                    <i t-att-class="section.icon"/>
+                    <span t-esc="section.label"/>
+                </button>
+            </nav>
+            <div class="o_mds_panel" t-if="!props.collapsed">
+                <h3 t-esc="title"/>
+                <t t-if="props.panel === 'templates'">
+                    <button t-foreach="props.templates" t-as="template" t-key="template.id" class="o_mds_list_item" t-on-click="() => props.onApplyTemplate(template.id)">
+                        <img t-if="template.has_thumbnail" t-att-src="'/web/image/marketing.design.template/' + template.id + '/thumbnail'" alt=""/>
+                        <span>
+                            <strong t-esc="template.name"/>
+                            <small t-esc="template.category"/>
+                        </span>
+                    </button>
+                </t>
+                <t t-if="props.panel === 'text'">
+                    <p class="o_mds_hint">Add a text box, then set its colour and rotation on the right.</p>
+                    <button class="o_mds_text_add is-heading" t-on-click="() => props.onAddText('heading')">Add heading</button>
+                    <button class="o_mds_text_add is-sub" t-on-click="() => props.onAddText('subheading')">Add subheading</button>
+                    <button class="o_mds_text_add is-body" t-on-click="() => props.onAddText('body')">Add body text</button>
+                </t>
+                <t t-if="props.panel === 'elements' || props.panel === 'shapes'">
+                    <div class="o_mds_chip_grid">
+                        <button t-foreach="props.shapes" t-as="shape" t-key="shape" class="btn btn-light" t-on-click="() => props.onAddShape(shape)" t-esc="shape"/>
+                    </div>
+                    <div class="o_mds_chip_grid mt-3" t-if="props.panel === 'elements'">
+                        <button t-foreach="props.socials" t-as="social" t-key="social" class="btn btn-light" t-on-click="() => props.onAddSocial(social)" t-esc="social"/>
+                    </div>
+                </t>
+                <t t-if="props.panel === 'photos' || props.panel === 'uploads' || props.panel === 'backgrounds'">
+                    <input class="form-control mb-2" placeholder="Search media" t-on-input="(event) => props.onSearchMedia(event.target.value)"/>
+                    <button t-if="props.panel === 'uploads'" class="btn btn-primary w-100 mb-2" t-on-click="props.onBrowse">Upload from computer</button>
+                    <div class="o_mds_media_grid">
+                        <button t-foreach="props.media" t-as="item" t-key="item.id" draggable="true" t-on-dragstart="(event) => props.onDragMedia(event, item)" t-on-click="() => props.onAddMedia(item)">
+                            <img t-att-src="item.url" t-att-alt="item.name"/>
+                        </button>
+                    </div>
+                </t>
+                <t t-if="props.panel === 'brand'">
+                    <div t-if="!props.brand" class="o_mds_empty">Add a brand kit for this company.</div>
+                    <t t-else="">
+                        <label class="form-check" t-if="props.canManage">
+                            <input type="checkbox" class="form-check-input" t-att-checked="props.lockBrand" t-on-change="(event) => props.onLockBrand(event.target.checked)"/>
+                            Lock inserted branding
+                        </label>
+                        <button class="btn btn-light w-100 mb-2" t-if="props.brand.logos.logo" t-on-click="() => props.onBrand('logo')">Primary logo</button>
+                        <button class="btn btn-light w-100 mb-2" t-if="props.brand.logos.logo_secondary" t-on-click="() => props.onBrand('logo_secondary')">Secondary logo</button>
+                        <button class="btn btn-light w-100 mb-2" t-if="props.brand.logos.logo_alternative" t-on-click="() => props.onBrand('logo_alternative')">Alternative logo</button>
+                        <button class="btn btn-light w-100 mb-2" t-on-click="() => props.onBrand('name')">Company name</button>
+                        <button class="btn btn-light w-100 mb-2" t-on-click="() => props.onBrand('slogan')">Slogan</button>
+                        <button class="btn btn-light w-100 mb-2" t-on-click="() => props.onBrand('contact')">Contact line</button>
+                        <button class="btn btn-light w-100 mb-2" t-on-click="() => props.onBrand('footer')">Footer</button>
+                        <button class="btn btn-light w-100 mb-2" t-on-click="() => props.onBrand('watermark')">Watermark</button>
+                        <div class="o_mds_swatches">
+                            <button t-foreach="props.brand.colors" t-as="color" t-key="color.id" t-att-title="color.name" t-att-style="'background:' + color.hex" t-on-click="() => props.onBrandColor(color)"/>
+                        </div>
+                    </t>
+                </t>
+                <t t-if="props.panel === 'qr'">
+                    <input class="form-control mb-2" placeholder="URL or text" t-on-input="(event) => props.onQrText(event.target.value)"/>
+                    <button class="btn btn-primary w-100" t-on-click="props.onAddQr">Add QR code</button>
+                </t>
+                <t t-if="props.panel === 'layers'">
+                    <div t-if="!props.layers.length" class="o_mds_empty">The canvas is empty.</div>
+                    <div t-foreach="props.layers" t-as="layer" t-key="layer.index" class="o_mds_layer">
+                        <input t-att-value="layer.name" t-on-change="(event) => props.onLayer(layer.index, 'rename', event.target.value)"/>
+                        <button title="Bring forward" t-on-click="() => props.onLayer(layer.index, 'forward')">↑</button>
+                        <button title="Send backward" t-on-click="() => props.onLayer(layer.index, 'backward')">↓</button>
+                        <button title="Bring to front" t-on-click="() => props.onLayer(layer.index, 'front')">⤒</button>
+                        <button title="Send to back" t-on-click="() => props.onLayer(layer.index, 'back')">⤓</button>
+                        <button title="Hide or show" t-on-click="() => props.onLayer(layer.index, 'hide')" t-esc="layer.visible ? 'Hide' : 'Show'"/>
+                        <button title="Lock or unlock" t-on-click="() => props.onLayer(layer.index, 'lock')" t-esc="layer.locked ? 'Unlock' : 'Lock'"/>
+                        <button title="Delete" t-on-click="() => props.onLayer(layer.index, 'delete')">Delete</button>
+                    </div>
+                    <div class="d-flex gap-2 mt-2">
+                        <button class="btn btn-light" t-on-click="props.onGroup">Group</button>
+                        <button class="btn btn-light" t-on-click="props.onUngroup">Ungroup</button>
+                    </div>
+                </t>
+            </div>
+        </aside>
+    </t>
+</templates>

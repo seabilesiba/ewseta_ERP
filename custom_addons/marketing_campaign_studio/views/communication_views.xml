@@ -1,0 +1,219 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="action_builder" model="ir.actions.client">
+        <field name="name">Create Communication</field>
+        <field name="tag">marketing_campaign_studio.builder</field>
+        <field name="target">fullscreen</field>
+    </record>
+    <record id="action_campaign_dashboard" model="ir.actions.client">
+        <field name="name">Campaign Performance</field>
+        <field name="tag">marketing_campaign_studio.dashboard</field>
+    </record>
+
+    <record id="view_communication_list" model="ir.ui.view">
+        <field name="name">marketing.communication.list</field>
+        <field name="model">marketing.communication</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="subject"/>
+                <field name="type_id"/>
+                <field name="state"/>
+                <field name="mailing_state"/>
+                <field name="user_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_communication_form" model="ir.ui.view">
+        <field name="name">marketing.communication.form</field>
+        <field name="model">marketing.communication</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_open_builder" type="object" string="Quick email" class="btn-primary"/>
+                    <button name="action_submit" type="object" string="Submit" invisible="state != 'draft'"/>
+                    <button name="action_approve" type="object" string="Approve" invisible="state != 'pending'" groups="marketing_design_studio.group_marketing_manager"/>
+                    <button name="action_publish" type="object" string="Publish" groups="marketing_design_studio.group_marketing_manager"/>
+                    <button name="action_open_mailing" type="object" string="Edit in Email Marketing"/>
+                    <button name="action_pull_editor" type="object" string="Use editor HTML"/>
+                    <field name="state" widget="statusbar" statusbar_visible="draft,pending,approved,published"/>
+                </header>
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="subject"/>
+                            <field name="preview_text"/>
+                            <field name="type_id"/>
+                            <field name="template_id"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="mailing_id"/>
+                            <field name="mailing_state"/>
+                            <field name="design_id"/>
+                            <field name="company_id" groups="base.group_multi_company"/>
+                            <field name="rejection_reason"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Articles" name="sections">
+                            <field name="section_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="title"/>
+                                    <field name="text"/>
+                                    <field name="image_media_id"/>
+                                    <field name="link_label"/>
+                                    <field name="link_url"/>
+                                </list>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+                <chatter/>
+            </form>
+        </field>
+    </record>
+    <record id="view_communication_search" model="ir.ui.view">
+        <field name="name">marketing.communication.search</field>
+        <field name="model">marketing.communication</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="subject"/>
+                <filter name="my" string="My communications" domain="[('user_id', '=', uid)]"/>
+                <filter name="pending" string="Pending" domain="[('state', '=', 'pending')]"/>
+                <filter name="scheduled" string="Scheduled" domain="[('mailing_state', '=', 'in_queue')]"/>
+                <filter name="sent" string="Sent" domain="[('mailing_state', '=', 'done')]"/>
+            </search>
+        </field>
+    </record>
+    <record id="action_communication_all" model="ir.actions.act_window">
+        <field name="name">All Communications</field>
+        <field name="res_model">marketing.communication</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_communication_my" model="ir.actions.act_window">
+        <field name="name">My Communications</field>
+        <field name="res_model">marketing.communication</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('user_id', '=', uid)]</field>
+    </record>
+    <record id="action_communication_approvals" model="ir.actions.act_window">
+        <field name="name">Email Communications</field>
+        <field name="res_model">marketing.communication</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('state', '=', 'pending')]</field>
+    </record>
+    <record id="action_communication_scheduled" model="ir.actions.act_window">
+        <field name="name">Scheduled</field>
+        <field name="res_model">marketing.communication</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('mailing_state', '=', 'in_queue')]</field>
+    </record>
+    <record id="action_communication_sent" model="ir.actions.act_window">
+        <field name="name">Sent</field>
+        <field name="res_model">marketing.communication</field>
+        <field name="view_mode">list,form</field>
+        <field name="domain">[('mailing_state', '=', 'done')]</field>
+    </record>
+
+    <record id="view_campaign_template_list" model="ir.ui.view">
+        <field name="name">marketing.campaign.template.list</field>
+        <field name="model">marketing.campaign.template</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="type_id"/>
+                <field name="published"/>
+                <field name="active"/>
+                <field name="version"/>
+            </list>
+        </field>
+    </record>
+    <record id="view_campaign_template_form" model="ir.ui.view">
+        <field name="name">marketing.campaign.template.form</field>
+        <field name="model">marketing.campaign.template</field>
+        <field name="arch" type="xml">
+            <form>
+                <header>
+                    <button name="action_publish_template" type="object" string="Publish" groups="marketing_design_studio.group_marketing_manager"/>
+                    <button name="action_duplicate" type="object" string="Duplicate"/>
+                    <button name="action_archive_template" type="object" string="Archive"/>
+                </header>
+                <sheet>
+                    <group>
+                        <field name="name"/>
+                        <field name="code"/>
+                        <field name="type_id"/>
+                        <field name="published"/>
+                        <field name="active"/>
+                        <field name="version"/>
+                        <field name="company_id" groups="base.group_multi_company"/>
+                    </group>
+                    <field name="description"/>
+                    <notebook>
+                        <page string="Fields" name="fields">
+                            <field name="field_ids">
+                                <list editable="bottom">
+                                    <field name="sequence" widget="handle"/>
+                                    <field name="name"/>
+                                    <field name="technical_name"/>
+                                    <field name="field_type"/>
+                                    <field name="required"/>
+                                    <field name="char_limit"/>
+                                </list>
+                            </field>
+                        </page>
+                        <page string="HTML" name="html">
+                            <field name="body_html"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+    <record id="action_campaign_template" model="ir.actions.act_window">
+        <field name="name">Email Templates</field>
+        <field name="res_model">marketing.campaign.template</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="action_communication_type" model="ir.actions.act_window">
+        <field name="name">Communication Types</field>
+        <field name="res_model">marketing.communication.type</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_communication_type_list" model="ir.ui.view">
+        <field name="name">marketing.communication.type.list</field>
+        <field name="model">marketing.communication.type</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="sequence" widget="handle"/>
+                <field name="name"/>
+                <field name="code"/>
+                <field name="active"/>
+            </list>
+        </field>
+    </record>
+    <record id="action_template_fields" model="ir.actions.act_window">
+        <field name="name">Template Fields</field>
+        <field name="res_model">marketing.template.field</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    <record id="view_template_field_list" model="ir.ui.view">
+        <field name="name">marketing.template.field.list</field>
+        <field name="model">marketing.template.field</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="name"/>
+                <field name="technical_name"/>
+                <field name="field_type"/>
+                <field name="design_template_id"/>
+                <field name="campaign_template_id"/>
+                <field name="required"/>
+            </list>
+        </field>
+    </record>
+</odoo>

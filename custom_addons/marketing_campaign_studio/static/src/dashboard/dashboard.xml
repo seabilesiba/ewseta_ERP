@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="marketing_campaign_studio.Dashboard">
+        <div class="o_mcs_dashboard">
+            <h1>Campaign performance</h1>
+            <div t-if="state.loading">Loading figures…</div>
+            <div t-else="" class="o_mcs_stats">
+                <article><span>Communications</span><strong t-esc="state.data.communications"/></article>
+                <article><span>Drafts</span><strong t-esc="state.data.drafts"/></article>
+                <article><span>Pending</span><strong t-esc="state.data.pending"/></article>
+                <article><span>Approved</span><strong t-esc="state.data.approved"/></article>
+                <article><span>Published</span><strong t-esc="state.data.published"/></article>
+                <article><span>Scheduled</span><strong t-esc="state.data.scheduled"/></article>
+                <article><span>Sending</span><strong t-esc="state.data.sending"/></article>
+                <article><span>Sent</span><strong t-esc="state.data.sent"/></article>
+                <article><span>Delivered</span><strong t-esc="state.data.delivered"/></article>
+                <article><span>Opens</span><strong t-esc="state.data.opens"/></article>
+                <article><span>Clicks</span><strong t-esc="state.data.clicks"/></article>
+                <article><span>Failed</span><strong t-esc="state.data.failed"/></article>
+                <article><span>Unsubscribes</span><strong t-esc="state.data.unsubscribes"/></article>
+            </div>
+            <p t-esc="state.data.note"/>
+        </div>
+    </t>
+</templates>

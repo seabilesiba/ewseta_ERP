@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="marketing_design_studio.Create">
+        <div class="o_mds_dashboard o_mds_create" t-att-class="props.className">
+            <header class="o_mds_hero">
+                <div>
+                    <p class="o_mds_kicker">New design</p>
+                    <h1>Choose a canvas</h1>
+                    <p class="o_mds_hero_copy">Pick a size, name the design, then open it in the editor.</p>
+                </div>
+                <div class="o_mds_hero_actions">
+                    <button class="btn btn-primary" t-on-click="openQuick">Quick Design</button>
+                </div>
+            </header>
+            <div t-if="state.loading" class="o_mds_loading">Loading sizes…</div>
+            <t t-else="">
+                <div class="o_mds_create_panel">
+                    <label>
+                        <span>Name</span>
+                        <input class="form-control" placeholder="Design name" t-model="state.name"/>
+                    </label>
+                    <label>
+                        <span>Orientation</span>
+                        <select class="form-select" t-model="state.orientation">
+                            <option value="portrait">Portrait</option>
+                            <option value="landscape">Landscape</option>
+                            <option value="square">Square</option>
+                        </select>
+                    </label>
+                    <label>
+                        <span>Category</span>
+                        <select class="form-select" t-model="state.categoryId">
+                            <option value="">No category</option>
+                            <option t-foreach="state.categories" t-as="category" t-key="category.id" t-att-value="category.id" t-esc="category.name"/>
+                        </select>
+                    </label>
+                </div>
+                <h2>Canvas size</h2>
+                <div class="o_mds_quick">
+                    <button t-foreach="state.sizes" t-as="size" t-key="size.id" class="o_mds_size" t-attf-class="is-{{size.design_type}}" t-att-class="{ 'is-active': state.sizeId === size.id }" t-on-click="() => this.pick(size)">
+                        <span class="o_mds_start_sheet" t-att-style="sheetStyle(size)"/>
+                        <strong t-esc="size.name"/>
+                        <span t-esc="size.width + ' × ' + size.height + ' ' + size.unit"/>
+                    </button>
+                </div>
+                <div t-if="state.custom" class="o_mds_create_panel">
+                    <label>
+                        <span>Width</span>
+                        <input class="form-control" type="number" min="1" t-model.number="state.width" placeholder="Width"/>
+                    </label>
+                    <label>
+                        <span>Height</span>
+                        <input class="form-control" type="number" min="1" t-model.number="state.height" placeholder="Height"/>
+                    </label>
+                    <label>
+                        <span>Unit</span>
+                        <select class="form-select" t-model="state.unit">
+                            <option value="px">Pixels</option>
+                            <option value="mm">Millimetres</option>
+                        </select>
+                    </label>
+                </div>
+                <button class="btn btn-primary o_mds_create_go" t-on-click="create" t-att-disabled="state.busy">Create design</button>
+            </t>
+        </div>
+    </t>
+</templates>

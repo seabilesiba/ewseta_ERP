@@ -10,4 +10,5 @@ from . import briefing_notify
 from . import submission
 from . import submission_line_preview
 from . import ir_ui_menu
+from . import ir_actions_client
 from . import website

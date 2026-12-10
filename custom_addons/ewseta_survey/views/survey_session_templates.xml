@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="ewseta_user_input_session" inherit_id="survey.user_input_session">
+        <xpath expr="//div[@id='wrapwrap']" position="attributes">
+            <attribute name="class" add="ew-survey-session-page" separator=" "/>
+        </xpath>
+        <xpath expr="//header" position="after">
+            <header class="ew-survey-chrome ew-survey-session-chrome">
+                <div class="container-fluid">
+                    <div class="ew-survey-chrome__inner">
+                        <a href="/" class="ew-survey-chrome__brand">
+                            <img src="/ewseta_survey/static/src/img/ewseta_logo.png"
+                                 alt="EWSETA"
+                                 class="ew-survey-chrome__logo"/>
+                        </a>
+                        <span class="ew-survey-chrome__tag">Live session</span>
+                    </div>
+                </div>
+                <div class="ew-survey-chrome__stripe" aria-hidden="true"/>
+            </header>
+        </xpath>
+    </template>
+
+    <template id="ewseta_user_input_session_open" inherit_id="survey.user_input_session_open">
+        <xpath expr="//div[hasclass('o_survey_session_open')]" position="attributes">
+            <attribute name="class" add="ew-survey-session-open" separator=" "/>
+        </xpath>
+    </template>
+
+    <template id="ewseta_user_input_session_manage" inherit_id="survey.user_input_session_manage_content">
+        <xpath expr="//div[hasclass('o_survey_session_manage')]" position="attributes">
+            <attribute name="class" add="ew-survey-session-manage" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_survey_question_header')]" position="attributes">
+            <attribute name="class" add="ew-survey-session-topbar" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_survey_session_results')]" position="attributes">
+            <attribute name="class" add="ew-survey-session-card" separator=" "/>
+        </xpath>
+        <xpath expr="//div[hasclass('o_survey_session_results')]//h1" position="attributes">
+            <attribute name="class" add="ew-survey-session-question-title" separator=" "/>
+        </xpath>
+        <xpath expr="//a[hasclass('o_survey_session_navigation_next')]" position="attributes">
+            <attribute name="class" add="ew-survey-session-nav-next" separator=" "/>
+        </xpath>
+        <xpath expr="//a[hasclass('o_survey_session_navigation_previous')]" position="attributes">
+            <attribute name="class" add="ew-survey-session-nav-prev" separator=" "/>
+        </xpath>
+    </template>
+</odoo>

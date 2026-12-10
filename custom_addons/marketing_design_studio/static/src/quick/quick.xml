@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<templates xml:space="preserve">
+    <t t-name="marketing_design_studio.Quick">
+        <div class="o_mds_quick_page">
+            <header class="o_mds_quick_bar">
+                <input class="o_mds_quick_name" t-model="state.name" placeholder="Design name"/>
+                <span t-if="state.templateId" class="o_mds_quick_size" t-esc="sizeLabel"/>
+                <button class="btn btn-primary" t-on-click="save" t-att-disabled="state.busy">Save</button>
+                <button class="btn btn-secondary" t-on-click="openEditor">Open in editor</button>
+                <button class="btn btn-light ms-auto" t-on-click="exit">Exit</button>
+            </header>
+            <div t-if="state.error" class="o_mds_banner" t-esc="state.error"/>
+            <div class="o_mds_quick_split">
+                <aside class="o_mds_quick_form">
+                    <div t-if="state.loading" class="o_mds_loading">Loading templates…</div>
+                    <t t-else="">
+                        <section>
+                            <h2>Template</h2>
+                            <label>Category</label>
+                            <select class="form-select" t-model="state.categoryId" t-on-change="loadCatalog">
+                                <option value="">All categories</option>
+                                <option t-foreach="state.categories" t-as="category" t-key="category.id" t-att-value="category.id" t-esc="category.name"/>
+                            </select>
+                            <div class="o_mds_quick_list">
+                                <button t-foreach="state.templates" t-as="template" t-key="template.id" type="button" class="o_mds_quick_card" t-att-class="{ 'is-active': state.templateId === template.id }" t-on-click="() => this.pickTemplate(template.id)">
+                                    <strong t-esc="template.name"/>
+                                    <span t-esc="template.category"/>
+                                </button>
+                            </div>
+                        </section>
+                        <section t-if="hasArtwork()">
+                            <h2>Artwork</h2>
+                            <div class="o_mds_quick_field">
+                                <label>Font</label>
+                                <select class="form-select" t-on-change="(event) => this.setFont(event.target.value)">
+                                    <option t-foreach="fontChoices()" t-as="font" t-key="font" t-att-value="font" t-att-selected="font === state.fontFamily" t-att-style="'font-family: ' + font" t-esc="font"/>
+                                </select>
+                            </div>
+                            <t t-foreach="state.fields" t-as="field" t-key="field.id">
+                                <div t-if="isArtwork(field) &amp;&amp; visible(field)" class="o_mds_quick_field">
+                                    <label t-esc="field.name"/>
+                                    <div t-if="field.field_type === 'image'" class="o_mds_quick_upload">
+                                        <img t-if="previewUrl(field.technical_name)" t-att-src="previewUrl(field.technical_name)" t-att-alt="field.name"/>
+                                        <label class="btn btn-light">
+                                            Choose image
+                                            <input type="file" accept="image/png,image/jpeg,image/webp,image/gif" class="d-none" t-on-change="(event) => this.uploadForField(field, event)"/>
+                                        </label>
+                                        <button t-if="field.technical_name === 'logo'" type="button" class="btn btn-secondary" t-att-disabled="!state.values.logo || state.busy" t-on-click="extractColors">Extract colours from logo</button>
+                                        <div t-if="field.technical_name === 'background' &amp;&amp; state.values.background" class="o_mds_quick_opacity">
+                                            <label>Opacity</label>
+                                            <input type="range" min="0" max="100" t-att-value="state.backgroundOpacity" t-on-input="(event) => this.setBackgroundOpacity(event.target.value)"/>
+                                            <span t-esc="opacityLabel()"/>
+                                        </div>
+                                    </div>
+                                    <div t-else="" class="o_mds_quick_color">
+                                        <input type="color" t-att-value="state.values[field.technical_name] || '#12343b'" t-on-change="(event) => this.setValue(field.technical_name, event.target.value)"/>
+                                        <span t-esc="state.values[field.technical_name]"/>
+                                        <button t-if="bandRole(field)" type="button" class="btn btn-light" t-on-click="() => this.toggleBand(field)" t-esc="bandLabel(field)"/>
+                                    </div>
+                                    <small t-if="field.help" t-esc="field.help"/>
+                                </div>
+                            </t>
+                        </section>
+                        <section t-if="hasContent()">
+                            <h2>Content</h2>
+                            <t t-foreach="state.fields" t-as="field" t-key="field.id">
+                                <div t-if="!isArtwork(field) &amp;&amp; visible(field)" class="o_mds_quick_field">
+                                    <label t-esc="field.name"/>
+                                    <textarea t-if="field.field_type === 'textarea' || field.field_type === 'html'" class="form-control" rows="4" t-att-placeholder="field.placeholder" t-att-value="state.values[field.technical_name]" t-on-input="(event) => this.setValue(field.technical_name, event.target.value)"/>
+                                    <input t-elif="field.field_type === 'boolean'" type="checkbox" t-att-checked="state.values[field.technical_name]" t-on-change="(event) => this.setValue(field.technical_name, event.target.checked)"/>
+                                    <select t-elif="field.field_type === 'selection'" class="form-select" t-on-change="(event) => this.setValue(field.technical_name, event.target.value)">
+                                        <option t-foreach="field.options" t-as="option" t-key="option.value" t-att-value="option.value" t-esc="option.label"/>
+                                    </select>
+                                    <input t-else="" class="form-control" t-att-type="field.field_type === 'number' || field.field_type === 'monetary' ? 'number' : 'text'" t-att-placeholder="field.placeholder" t-att-value="state.values[field.technical_name]" t-on-input="(event) => this.setValue(field.technical_name, event.target.value)"/>
+                                    <small t-if="field.help" t-esc="field.help"/>
+                                </div>
+                            </t>
+                            <p t-foreach="state.warnings" t-as="warning" t-key="warning_index" class="o_mds_quick_warning" t-esc="warning"/>
+                        </section>
+                    </t>
+                </aside>
+                <main class="o_mds_quick_stage" t-ref="stage">
+                    <p t-if="!state.templateId &amp;&amp; !state.designId" class="o_mds_quick_empty">Choose a template. The poster is shown here, fitted to this space.</p>
+                    <div class="o_mds_quick_frame" t-ref="slot" t-att-class="{ 'd-none': !state.templateId &amp;&amp; !state.designId }"/>
+                </main>
+            </div>
+        </div>
+    </t>
+</templates>

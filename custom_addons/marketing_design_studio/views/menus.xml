@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <menuitem id="menu_root" name="Marketing Design Studio" sequence="46"
+        web_icon="marketing_design_studio,static/description/icon.png"
+        groups="marketing_design_studio.group_marketing_user"/>
+
+    <menuitem id="menu_dashboard" name="Dashboard" parent="menu_root" sequence="10"
+        action="action_dashboard" groups="marketing_design_studio.group_marketing_user"/>
+    <menuitem id="menu_create" name="Create Design" parent="menu_root" sequence="20"
+        action="action_create" groups="marketing_design_studio.group_marketing_user"/>
+    <menuitem id="menu_quick" name="Quick Design" parent="menu_root" sequence="25"
+        action="action_quick" groups="marketing_design_studio.group_marketing_user"/>
+    <menuitem id="menu_my" name="My Designs" parent="menu_root" sequence="30"
+        action="action_design_my" groups="marketing_design_studio.group_marketing_user"/>
+    <menuitem id="menu_all" name="All Designs" parent="menu_root" sequence="40"
+        action="action_design_all" groups="marketing_design_studio.group_marketing_manager"/>
+    <menuitem id="menu_templates" name="Templates" parent="menu_root" sequence="50"
+        action="action_template" groups="marketing_design_studio.group_marketing_manager"/>
+    <menuitem id="menu_media" name="Media Library" parent="menu_root" sequence="60"
+        action="action_media" groups="marketing_design_studio.group_marketing_manager"/>
+    <menuitem id="menu_brand" name="Brand Kit" parent="menu_root" sequence="70"
+        action="action_brand" groups="marketing_design_studio.group_marketing_manager"/>
+    <menuitem id="menu_approvals" name="Approvals" parent="menu_root" sequence="80"
+        action="action_design_approvals" groups="marketing_design_studio.group_marketing_manager"/>
+
+    <menuitem id="menu_config" name="Configuration" parent="menu_root" sequence="90"
+        groups="marketing_design_studio.group_marketing_administrator"/>
+    <menuitem id="menu_categories" name="Design Categories" parent="menu_config" sequence="10"
+        action="action_category" groups="marketing_design_studio.group_marketing_administrator"/>
+    <menuitem id="menu_sizes" name="Canvas Sizes" parent="menu_config" sequence="20"
+        action="action_size" groups="marketing_design_studio.group_marketing_administrator"/>
+    <menuitem id="menu_settings" name="Settings" parent="menu_config" sequence="30"
+        action="action_config" groups="marketing_design_studio.group_marketing_administrator"/>
+</odoo>

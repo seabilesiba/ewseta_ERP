@@ -7,6 +7,33 @@
               sequence="45"
               groups="proc_cms.group_proc_cms_manager"/>
 
+    <menuitem id="menu_proc_cms_ceo_root"
+              name="CEO Office CMS"
+              action="action_proc_cms_ceo_landing_editor"
+              sequence="46"
+              groups="proc_cms.group_proc_cms_ceo_office,proc_cms.group_proc_cms_manager"/>
+
+    <menuitem id="menu_proc_cms_ceo_landing"
+              name="Landing page &amp; sections"
+              parent="menu_proc_cms_ceo_root"
+              action="action_proc_cms_ceo_landing_editor"
+              sequence="10"
+              groups="proc_cms.group_proc_cms_ceo_office,proc_cms.group_proc_cms_manager"/>
+
+    <menuitem id="menu_proc_cms_ceo_surveys"
+              name="Survey links"
+              parent="menu_proc_cms_ceo_root"
+              action="action_proc_cms_ceo_survey_link"
+              sequence="20"
+              groups="proc_cms.group_proc_cms_ceo_office,proc_cms.group_proc_cms_manager"/>
+
+    <menuitem id="menu_proc_cms_ceo_pillars"
+              name="Governance pillars"
+              parent="menu_proc_cms_ceo_root"
+              action="action_proc_cms_ceo_pillar"
+              sequence="30"
+              groups="proc_cms.group_proc_cms_ceo_office,proc_cms.group_proc_cms_manager"/>
+
     <menuitem id="menu_proc_cms_dashboard"
               name="Website content"
               parent="menu_proc_cms_root"

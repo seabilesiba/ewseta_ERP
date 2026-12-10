@@ -1,5 +1,9 @@
+from werkzeug.urls import url_encode, url_parse
+
 from odoo import _, api, fields, models
 from odoo.exceptions import ValidationError
+
+from .ir_http import CEO_OFFICE_HOME_PATH
 
 
 class ResPartner(models.Model):
@@ -121,4 +125,50 @@ class ResPartner(models.Model):
         res = super().write(vals)
         if "ew_service_provider" in vals:
             self._ew_sync_linked_users_procurement_access()
+        return res
+
+    @api.model
+    def _ew_ceo_office_signup_token_active(self, token):
+        if not token:
+            return False
+        try:
+            partner = self.sudo()._signup_retrieve_partner(token, check_validity=False)
+        except Exception:
+            return False
+        user = partner.user_ids[:1]
+        return bool(user and user._ew_prefers_ceo_office_website_home())
+
+    @api.model
+    def _ew_signup_url_with_redirect(self, signup_url, redirect_path):
+        if not signup_url:
+            return signup_url
+        parsed = url_parse(signup_url)
+        query = parsed.decode_query()
+        if query.get("redirect"):
+            return signup_url
+        query["redirect"] = redirect_path
+        return parsed.replace(query=url_encode(query)).to_url()
+
+    def _get_signup_url_for_action(
+        self, url=None, action=None, view_type=None, menu_id=None, res_id=None, model=None
+    ):
+        res = super()._get_signup_url_for_action(
+            url=url,
+            action=action,
+            view_type=view_type,
+            menu_id=menu_id,
+            res_id=res_id,
+            model=model,
+        )
+        if url or action:
+            return res
+        for partner in self:
+            signup_url = res.get(partner.id)
+            if not signup_url:
+                continue
+            user = partner.user_ids[:1]
+            if user and user._ew_prefers_ceo_office_website_home():
+                res[partner.id] = self._ew_signup_url_with_redirect(
+                    signup_url, CEO_OFFICE_HOME_PATH
+                )
         return res

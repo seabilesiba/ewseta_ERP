@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <delete model="ir.ui.view" id="survey_survey_view_form_ew_background"/>
+
+    <record id="survey_survey_view_form_questions_pager" model="ir.ui.view">
+        <field name="name">survey.survey.view.form.questions.pager</field>
+        <field name="model">survey.survey</field>
+        <field name="inherit_id" ref="survey.survey_survey_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//field[@name='question_and_page_ids']" position="attributes">
+                <attribute name="mode">list</attribute>
+            </xpath>
+            <xpath expr="//field[@name='question_and_page_ids']/list" position="attributes">
+                <attribute name="limit">200</attribute>
+            </xpath>
+        </field>
+    </record>
+</odoo>

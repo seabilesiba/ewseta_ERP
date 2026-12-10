@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- CEO users often open EWSETA Procurement; mirror CEO CMS entry here -->
+    <menuitem id="menu_ew_ceo_website_root"
+              name="CEO Website"
+              parent="ewseta_procurement.menu_ew_root"
+              sequence="80"
+              groups="ewseta_procurement.group_ceo_office,proc_cms.group_proc_cms_manager"/>
+
+    <menuitem id="menu_ew_ceo_landing_sections"
+              name="Landing page &amp; sections"
+              parent="menu_ew_ceo_website_root"
+              action="proc_cms.action_proc_cms_ceo_landing_editor"
+              sequence="10"
+              groups="ewseta_procurement.group_ceo_office,proc_cms.group_proc_cms_manager"/>
+
+    <menuitem id="menu_ew_ceo_survey_links"
+              name="Survey links"
+              parent="menu_ew_ceo_website_root"
+              action="proc_cms.action_proc_cms_ceo_survey_link"
+              sequence="20"
+              groups="ewseta_procurement.group_ceo_office,proc_cms.group_proc_cms_manager"/>
+</odoo>

@@ -5,6 +5,12 @@ class ProcCmsWebsiteContentMixin(models.AbstractModel):
     _name = "proc.cms.website.content.mixin"
     _description = "CMS rows linked to a site record for inline editing"
 
+    @api.model
+    def _proc_cms_default_website_id(self):
+        """Backend CMS forms often have no website in context; pick a sensible default."""
+        website = self.env["website"].get_current_website(fallback=True)
+        return website.id if website else False
+
     cms_site_id = fields.Many2one(
         "proc.cms.site",
         string="CMS site",

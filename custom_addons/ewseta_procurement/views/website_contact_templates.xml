@@ -22,6 +22,7 @@
                         </h1>
                         <p class="ew-contact__hero-lead">
                             <t t-if="blk_contact_hero and blk_contact_hero.lead" t-out="blk_contact_hero.lead"/>
+                            <t t-elif="ew_ceo_office_layout">CEO Office and general enquiries — send us a message and we will respond as soon as we can.</t>
                             <t t-else="">Questions about procurement, RFQs/RFPs, or general enquiries — send us a message and we will respond as soon as we can.</t>
                         </p>
                     </div>
@@ -193,11 +194,16 @@
                                         </li>
                                     </ul>
                                     <div class="ew-contact__quick-links mt-4">
-                                        <t t-if="btn_contact_home">
-                                            <a t-att-href="btn_contact_home.url" t-att-class="btn_contact_home.css_classes()" t-esc="btn_contact_home.label"/>
+                                        <t t-if="ew_ceo_office_layout">
+                                            <a href="/ceo-office" class="btn btn-outline-primary">Back to CEO Office</a>
                                         </t>
-                                        <t t-if="btn_contact_rfq">
-                                            <a t-att-href="btn_contact_rfq.url" t-att-class="btn_contact_rfq.css_classes()" t-esc="btn_contact_rfq.label"/>
+                                        <t t-else="">
+                                            <t t-if="btn_contact_home">
+                                                <a t-att-href="btn_contact_home.url" t-att-class="btn_contact_home.css_classes()" t-esc="btn_contact_home.label"/>
+                                            </t>
+                                            <t t-if="btn_contact_rfq">
+                                                <a t-att-href="btn_contact_rfq.url" t-att-class="btn_contact_rfq.css_classes()" t-esc="btn_contact_rfq.label"/>
+                                            </t>
                                         </t>
                                     </div>
                                 </aside>

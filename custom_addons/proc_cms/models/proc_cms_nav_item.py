@@ -4,6 +4,8 @@ from odoo.exceptions import UserError
 EOL_NAV_URL = "/employee/eol-assets/request"
 EOL_NAV_NAME = "EOL asset purchase"
 EOL_LANDING_URL = "/employee/eol-assets"
+CEO_NAV_URL = "/ceo-office"
+CEO_NAV_NAME = "CEO Office"
 
 
 class ProcCmsNavItem(models.Model):
@@ -132,6 +134,10 @@ class ProcCmsNavItem(models.Model):
             if url == "/application/rfqs":
                 menu.write({"name": "Procurements", "mega_menu_content": False, "sequence": 20})
                 continue
+            if url == CEO_NAV_URL:
+                if menu.id not in synced_menu_ids:
+                    menu.write({"name": CEO_NAV_NAME, "mega_menu_content": False, "sequence": 15})
+                continue
             if url in (EOL_NAV_URL, EOL_LANDING_URL):
                 if url == EOL_LANDING_URL and menu.id not in synced_menu_ids:
                     menu.child_id.unlink()
@@ -186,6 +192,24 @@ class ProcCmsNavItem(models.Model):
                     "parent_id": parent.id,
                     "website_id": website.id,
                     "sequence": 20,
+                }
+            )
+        ceo_office = Menu.search(
+            [
+                ("parent_id", "=", parent.id),
+                ("website_id", "=", website.id),
+                ("url", "=", CEO_NAV_URL),
+            ],
+            limit=1,
+        )
+        if not ceo_office:
+            Menu.create(
+                {
+                    "name": CEO_NAV_NAME,
+                    "url": CEO_NAV_URL,
+                    "parent_id": parent.id,
+                    "website_id": website.id,
+                    "sequence": 15,
                 }
             )
         contact = Menu.search(

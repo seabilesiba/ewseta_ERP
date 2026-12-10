@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <function model="proc.cms.ceo.landing" name="_proc_seed_ceo_defaults"/>
+</odoo>

@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="res_config_settings_view_form" model="ir.ui.view">
+        <field name="name">res.config.settings.view.form.inherit.marketing.design.studio</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="mail.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//form" position="inside">
+                <app data-string="Marketing Design" string="Marketing Design" name="marketing_design_studio" groups="marketing_design_studio.group_marketing_administrator">
+                    <block title="Approval" name="mds_approval">
+                        <setting string="Approval workflow" help="Choose whether designs must be approved before they are treated as final.">
+                            <field name="mds_approval_mode"/>
+                            <div class="mt8">
+                                <field name="mds_block_download"/>
+                                <label for="mds_block_download"/>
+                            </div>
+                        </setting>
+                    </block>
+                    <block title="Files" name="mds_files">
+                        <setting string="Uploads and exports">
+                            <div class="content-group">
+                                <div class="row mt8">
+                                    <label for="mds_max_upload_mb" class="col-lg-4"/>
+                                    <field name="mds_max_upload_mb"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="mds_default_export_dpi" class="col-lg-4"/>
+                                    <field name="mds_default_export_dpi"/>
+                                </div>
+                                <div class="row mt8">
+                                    <label for="mds_version_limit" class="col-lg-4"/>
+                                    <field name="mds_version_limit"/>
+                                </div>
+                            </div>
+                        </setting>
+                    </block>
+                </app>
+            </xpath>
+        </field>
+    </record>
+</odoo>

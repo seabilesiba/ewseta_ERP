@@ -1,5 +1,3 @@
-# -*- coding: utf-8 -*-
-
 /** Keep the main website header visible and sticky on EOL pages (Odoo scroll JS fights CSS alone). */
 function ewEolInitStickyNav() {
     const page = document.querySelector('.ew-eol-page');
